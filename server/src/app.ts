@@ -99,7 +99,7 @@ function sendRecipes() {
 export const app: App = {
   start(context) {
     ctx = context;
-    recipes = new RecipeStore(path.join(ctx.dataDir, 'recipes.json'));
+    recipes = new RecipeStore(path.join(ctx.dataDir, 'recipes.json'), path.resolve('recipes-seed.json'));
     recipes.load();
     setInterval(heartbeat, HEARTBEAT_MS);
   },

@@ -1,7 +1,7 @@
 // Recipe library: one recipe per UPC, stored in DATA_DIR/recipes.json.
 // The PLC asks for a recipe by UPC (scanner or manual entry) and the server answers from here.
 
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'fs';
 import path from 'path';
 
 export const INGREDIENTS = ['Regular', 'Cozy', 'Neutral', 'Iso'] as const;
@@ -21,9 +21,15 @@ const ASCII = /^[\x20-\x7e]*$/;
 export class RecipeStore {
   private recipes: Recipe[] = [];
 
-  constructor(private readonly file: string) {}
+  // seedFile: starting library, copied in on first run when there's no recipes.json yet
+  constructor(private readonly file: string, private readonly seedFile?: string) {}
 
   load() {
+    if (!existsSync(this.file) && this.seedFile && existsSync(this.seedFile)) {
+      mkdirSync(path.dirname(this.file), { recursive: true });
+      copyFileSync(this.seedFile, this.file);
+      console.log(`Recipes: first run, copied ${path.basename(this.seedFile)} in as the starting library`);
+    }
     if (existsSync(this.file)) this.recipes = JSON.parse(readFileSync(this.file, 'utf8'));
     console.log(`Recipes: ${this.recipes.length} loaded`);
   }

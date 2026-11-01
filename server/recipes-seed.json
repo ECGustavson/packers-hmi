@@ -1,0 +1,842 @@
+[
+  {
+    "upc": "6184210116011",
+    "name": "CHEESEHEAD HAT Small",
+    "setpoints": [
+      93,
+      0,
+      0,
+      45
+    ]
+  },
+  {
+    "upc": "6184210111016",
+    "name": "CHEESEHEAD COWBOY HAT",
+    "setpoints": [
+      155,
+      0,
+      0,
+      76
+    ]
+  },
+  {
+    "upc": "6184210104018",
+    "name": "CHEESEHEAD CROWN",
+    "setpoints": [
+      161,
+      0,
+      0,
+      77
+    ]
+  },
+  {
+    "upc": "6184210102014",
+    "name": "CHEESEHEAD BASEBALL HAT",
+    "setpoints": [
+      100,
+      0,
+      0,
+      48
+    ]
+  },
+  {
+    "upc": "6184210112013",
+    "name": "CHEESEHEAD FEDORA",
+    "setpoints": [
+      335,
+      0,
+      0,
+      160
+    ]
+  },
+  {
+    "upc": "6184210105015",
+    "name": "CHEESEHEAD FEZ",
+    "setpoints": [
+      80,
+      0,
+      0,
+      39
+    ]
+  },
+  {
+    "upc": "6184210106012",
+    "name": "CHEESEHEAD FIREMAN HAT",
+    "setpoints": [
+      195,
+      0,
+      0,
+      93
+    ]
+  },
+  {
+    "upc": "6184210118015",
+    "name": "CHEESEHEAD GRADUATION CAP",
+    "setpoints": [
+      142,
+      0,
+      0,
+      69
+    ]
+  },
+  {
+    "upc": "6184210117018",
+    "name": "MINI CHEESEHEAD HAT",
+    "setpoints": [
+      0,
+      40,
+      0,
+      19
+    ]
+  },
+  {
+    "upc": "6184210113010",
+    "name": "CHEESEHEAD POLICE HAT",
+    "setpoints": [
+      167,
+      0,
+      0,
+      80
+    ]
+  },
+  {
+    "upc": "6184210108016",
+    "name": "CHEESEHEAD SOMBRERO HAT",
+    "setpoints": [
+      285,
+      0,
+      0,
+      138
+    ]
+  },
+  {
+    "upc": "6184210115014",
+    "name": "CHEESEHEAD TIARA",
+    "setpoints": [
+      98,
+      0,
+      0,
+      47
+    ]
+  },
+  {
+    "upc": "6184210110019",
+    "name": "CHEESEHEAD TOP HAT",
+    "setpoints": [
+      260,
+      0,
+      0,
+      125
+    ]
+  },
+  {
+    "upc": "6184210119012",
+    "name": "CHEESE BALL HAT",
+    "setpoints": [
+      220,
+      0,
+      0,
+      105
+    ]
+  },
+  {
+    "upc": "6184210402015",
+    "name": "CHEESEHEAD BRICK (Small)",
+    "setpoints": [
+      62,
+      0,
+      0,
+      30
+    ]
+  },
+  {
+    "upc": "6184210415015",
+    "name": "CHEESEHEAD DAGGER",
+    "setpoints": [
+      0,
+      150,
+      0,
+      71
+    ]
+  },
+  {
+    "upc": "6184210404019",
+    "name": "CHEESEHEAD DICE SET",
+    "setpoints": [
+      0,
+      0,
+      0,
+      10
+    ]
+  },
+  {
+    "upc": "6184210202011",
+    "name": "CHEESEHEAD EARRINGS",
+    "setpoints": [
+      0,
+      85,
+      0,
+      39
+    ]
+  },
+  {
+    "upc": "6184210412014",
+    "name": "CHEESEHEAD FLING",
+    "setpoints": [
+      42,
+      10,
+      0,
+      25
+    ]
+  },
+  {
+    "upc": "6184210403012",
+    "name": "CHEESEHEAD FOOTBALL",
+    "setpoints": [
+      130,
+      0,
+      0,
+      63
+    ]
+  },
+  {
+    "upc": "6184210405016",
+    "name": "CHEESEHEAD KEY CHAIN",
+    "setpoints": [
+      0,
+      0,
+      0,
+      600
+    ]
+  },
+  {
+    "upc": "6184210416012",
+    "name": "CHEESEHEAD MEDALLION",
+    "setpoints": [
+      0,
+      51,
+      0,
+      23
+    ]
+  },
+  {
+    "upc": "6184210203018",
+    "name": "CHEESEHEAD NECKTIE",
+    "setpoints": [
+      82,
+      0,
+      0,
+      40
+    ]
+  },
+  {
+    "upc": "6184210208013",
+    "name": "CHEESEHEAD PURSE",
+    "setpoints": [
+      10,
+      110,
+      0,
+      58
+    ]
+  },
+  {
+    "upc": "6184210402022",
+    "name": "BIG CHEESEHEAD BRICK (Large)",
+    "setpoints": [
+      213,
+      0,
+      0,
+      102
+    ]
+  },
+  {
+    "upc": "6184210408017",
+    "name": "CHEESEHEAD TREE STAR",
+    "setpoints": [
+      13,
+      69,
+      0,
+      41
+    ]
+  },
+  {
+    "upc": "6184210414018",
+    "name": "CHEESEHEAD TROPHY",
+    "setpoints": [
+      0,
+      195,
+      0,
+      89
+    ]
+  },
+  {
+    "upc": "6184210401018",
+    "name": "CHEESEHEAD ANTENNA WEDGE",
+    "setpoints": [
+      95,
+      60,
+      0,
+      78
+    ]
+  },
+  {
+    "upc": "6184210201014",
+    "name": "CHEESEHEAD BOWTIE",
+    "setpoints": [
+      78,
+      15,
+      0,
+      48
+    ]
+  },
+  {
+    "upc": "6184210207016",
+    "name": "CH CHAMPIONSHIP BELT w/ VELCRO",
+    "setpoints": [
+      189,
+      0,
+      0,
+      91
+    ]
+  },
+  {
+    "upc": "6184210302025",
+    "name": "CH WEDGE COASTERS 4-pack",
+    "setpoints": [
+      0,
+      145,
+      0,
+      69
+    ]
+  },
+  {
+    "upc": "6184210301011",
+    "name": "CHEESEHEAD CAN COZY",
+    "setpoints": [
+      0,
+      250,
+      0,
+      120
+    ]
+  },
+  {
+    "upc": "6184210420019",
+    "name": "CHEESEHEAD MAGNETS 6-pack",
+    "setpoints": [
+      0,
+      81,
+      0,
+      38
+    ]
+  },
+  {
+    "upc": "6184210418016",
+    "name": "CHEESEHEAD ENDZONE SIT MITT",
+    "setpoints": [
+      55,
+      300,
+      0,
+      175
+    ]
+  },
+  {
+    "upc": "6184210420026",
+    "name": "CH BASEBALL MAGNETS 6-pack",
+    "setpoints": [
+      0,
+      93,
+      0,
+      45
+    ]
+  },
+  {
+    "upc": "6184210420040",
+    "name": "CH FEDORA MAGNETS 6-pack",
+    "setpoints": [
+      0,
+      100,
+      0,
+      48
+    ]
+  },
+  {
+    "upc": "6184210420033",
+    "name": "CH COWBOY MAGNETS 6-pack",
+    "setpoints": [
+      0,
+      93,
+      0,
+      45
+    ]
+  },
+  {
+    "upc": "6184210420057",
+    "name": "CH FIREMAN MAGNETS 6-pack",
+    "setpoints": [
+      0,
+      107,
+      0,
+      53
+    ]
+  },
+  {
+    "upc": "6184210420064",
+    "name": "CH SOMBRERO MAGNETS 6-pack",
+    "setpoints": [
+      0,
+      100,
+      0,
+      48
+    ]
+  },
+  {
+    "upc": "6184210420071",
+    "name": "CH TOP HAT MAGNETS 6-pack",
+    "setpoints": [
+      0,
+      108,
+      0,
+      53
+    ]
+  },
+  {
+    "upc": "6184210204015",
+    "name": "CHEESEHEAD PINS 6-pack",
+    "setpoints": [
+      0,
+      94,
+      0,
+      43
+    ]
+  },
+  {
+    "upc": "6184210107019",
+    "name": "CHEESEHEAD PARTY HATS",
+    "setpoints": [
+      87,
+      0,
+      0,
+      42
+    ]
+  },
+  {
+    "upc": "6184210419013",
+    "name": "CHEESEHEAD SIT MITT",
+    "setpoints": [
+      0,
+      0,
+      0,
+      26
+    ]
+  },
+  {
+    "upc": "6184210305026",
+    "name": "CH WISCONSIN COASTERS 4-pack",
+    "setpoints": [
+      0,
+      102,
+      0,
+      49
+    ]
+  },
+  {
+    "upc": "6184210413011",
+    "name": "CHEESEHEAD HANGING WEDGES",
+    "setpoints": [
+      67,
+      0,
+      0,
+      33
+    ]
+  },
+  {
+    "upc": "6184210109013",
+    "name": "horse plug",
+    "setpoints": [
+      10,
+      0,
+      110,
+      50
+    ]
+  },
+  {
+    "upc": "6184210122014",
+    "name": "Biscuit",
+    "setpoints": [
+      45,
+      0,
+      400,
+      0
+    ]
+  },
+  {
+    "upc": "6184219999981",
+    "name": "Small Core, Leg Pad",
+    "setpoints": [
+      38,
+      70,
+      0,
+      40
+    ]
+  },
+  {
+    "upc": "6184219999967",
+    "name": "Mini Ushanka.",
+    "setpoints": [
+      53,
+      0,
+      0,
+      23
+    ]
+  },
+  {
+    "upc": "6184219999936",
+    "name": "Chicken Wing Top.",
+    "setpoints": [
+      240,
+      0,
+      0,
+      127
+    ]
+  },
+  {
+    "upc": "6184219999998",
+    "name": "Chicken Wing Bottom.",
+    "setpoints": [
+      220,
+      0,
+      0,
+      116
+    ]
+  },
+  {
+    "upc": "6184219999974",
+    "name": "Small Bolster, Leg Pad",
+    "setpoints": [
+      0,
+      0,
+      238,
+      95
+    ]
+  },
+  {
+    "upc": "6184212601034",
+    "name": "Med Bolster, Leg Pad",
+    "setpoints": [
+      0,
+      0,
+      278,
+      111
+    ]
+  },
+  {
+    "upc": "6184212601027",
+    "name": "Med Core, Leg Pad",
+    "setpoints": [
+      0,
+      0,
+      350,
+      161
+    ]
+  },
+  {
+    "upc": "6184219999813",
+    "name": "Shoe Body.",
+    "setpoints": [
+      0,
+      285,
+      15,
+      135
+    ]
+  },
+  {
+    "upc": "6184219999820",
+    "name": "Shoe Sole.",
+    "setpoints": [
+      0,
+      150,
+      20,
+      88
+    ]
+  },
+  {
+    "upc": "6184219999837",
+    "name": "Scroll Certificate.",
+    "setpoints": [
+      0,
+      0,
+      170,
+      80
+    ]
+  },
+  {
+    "upc": "618421010012",
+    "name": "Large Cheesehead",
+    "setpoints": [
+      353,
+      0,
+      0,
+      169
+    ]
+  },
+  {
+    "upc": "618421010029",
+    "name": "Medium Cheesehead",
+    "setpoints": [
+      210,
+      0,
+      0,
+      100
+    ]
+  },
+  {
+    "upc": "618421010043",
+    "name": "Wedge Cozy",
+    "setpoints": [
+      0,
+      120,
+      0,
+      54
+    ]
+  },
+  {
+    "upc": "6184210301028",
+    "name": "Dice Cup",
+    "setpoints": [
+      0,
+      170,
+      0,
+      80
+    ]
+  },
+  {
+    "upc": "6184210125013",
+    "name": "CH Visor",
+    "setpoints": [
+      69,
+      0,
+      0,
+      33
+    ]
+  },
+  {
+    "upc": "6184210103028",
+    "name": "Cornhead, head hole",
+    "setpoints": [
+      100,
+      0,
+      75,
+      85
+    ]
+  },
+  {
+    "upc": "6184210103011",
+    "name": "Cornhead, top.",
+    "setpoints": [
+      126,
+      0,
+      79,
+      99
+    ]
+  },
+  {
+    "upc": "6184212601041",
+    "name": "Large Bolster",
+    "setpoints": [
+      0,
+      0,
+      326,
+      130
+    ]
+  },
+  {
+    "upc": "6184212601058",
+    "name": "Large Core",
+    "setpoints": [
+      0,
+      0,
+      400,
+      180
+    ]
+  },
+  {
+    "upc": "6184212601102",
+    "name": "Ninja Star.",
+    "setpoints": [
+      43,
+      0,
+      10,
+      27
+    ]
+  },
+  {
+    "upc": "6184212601119",
+    "name": "Sword",
+    "setpoints": [
+      165,
+      0,
+      15,
+      98
+    ]
+  },
+  {
+    "upc": "6184219999707",
+    "name": "Life Preserver cozy",
+    "setpoints": [
+      48,
+      0,
+      480,
+      290
+    ]
+  },
+  {
+    "upc": "6184219999714",
+    "name": "Driver cover",
+    "setpoints": [
+      0,
+      80,
+      0,
+      38
+    ]
+  },
+  {
+    "upc": "6184219999721",
+    "name": "Fish Bandana.",
+    "setpoints": [
+      15,
+      35,
+      1,
+      27
+    ]
+  },
+  {
+    "upc": "6184219999738",
+    "name": "Meat Head",
+    "setpoints": [
+      2,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "upc": "6184210122012",
+    "name": "Biscuit.",
+    "setpoints": [
+      55,
+      0,
+      410,
+      230
+    ]
+  },
+  {
+    "upc": "6184212601218",
+    "name": "White Foam.",
+    "setpoints": [
+      0,
+      0,
+      105,
+      50
+    ]
+  },
+  {
+    "upc": "6184212601256",
+    "name": "Center, Team Beam",
+    "setpoints": [
+      0,
+      0,
+      290,
+      140
+    ]
+  },
+  {
+    "upc": "6184212601263",
+    "name": "Side, Team Beam",
+    "setpoints": [
+      1359,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "upc": "6184210201212",
+    "name": "Top Soil, Pot Head",
+    "setpoints": [
+      0,
+      0,
+      0,
+      140
+    ]
+  },
+  {
+    "upc": "6184210201205",
+    "name": "Pot Head, Body",
+    "setpoints": [
+      192,
+      0,
+      66,
+      0
+    ]
+  },
+  {
+    "upc": "6184212601225",
+    "name": "Pot Head ISO.",
+    "setpoints": [
+      10,
+      0,
+      0,
+      5
+    ]
+  },
+  {
+    "upc": "6184212601232",
+    "name": "New Wisco Coaster.",
+    "setpoints": [
+      0,
+      130,
+      0,
+      62
+    ]
+  },
+  {
+    "upc": "6184212601249",
+    "name": "New Wedge Coaster.",
+    "setpoints": [
+      15,
+      10,
+      5,
+      15
+    ]
+  },
+  {
+    "upc": "6184212601294",
+    "name": "SHB Tongue.",
+    "setpoints": [
+      28,
+      7,
+      45,
+      25
+    ]
+  },
+  {
+    "upc": "6184212601287",
+    "name": "Mint Ice cream",
+    "setpoints": [
+      32,
+      90,
+      180,
+      110
+    ]
+  },
+  {
+    "upc": "6184212601270",
+    "name": "Melonhead",
+    "setpoints": [
+      205,
+      70,
+      228,
+      263
+    ]
+  }
+]
