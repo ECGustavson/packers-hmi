@@ -22,6 +22,7 @@ import { PublicUser, UserStore } from './users';
 import { Driver, TagInfo } from './drivers/driver';
 import { AdsDriver } from './drivers/ads';
 import { ModbusDriver } from './drivers/modbus';
+import { app } from './app';
 
 // ---------------------------------------------------------------------------
 // Settings (per machine, from .env; see .env.example)
@@ -66,6 +67,7 @@ function createDriver(): Driver {
         timeoutMs:    Number(env.MODBUS_TIMEOUT_MS ?? 1000),
         lowWordFirst: (env.MODBUS_WORD_ORDER ?? 'low-first').toLowerCase() !== 'high-first',
         highByteFirst: (env.MODBUS_STRING_BYTE_ORDER ?? 'high-first').toLowerCase() !== 'low-first',
+        maxGap:       Number(env.MODBUS_MAX_GAP ?? 8),
         tagsFile:     path.resolve(env.MODBUS_TAGS ?? './modbus-tags.json'),
       });
     default:
@@ -96,9 +98,9 @@ const users = new UserStore(path.join(cfg.dataDir, 'users.json'));
 // Web server and WebSocket
 // ---------------------------------------------------------------------------
 
-const app = express();
-app.use(express.static(cfg.webDir));
-const server = createServer(app);
+const web = express();
+web.use(express.static(cfg.webDir));
+const server = createServer(web);
 const wss = new WebSocketServer({ server, path: '/ws' });
 
 function send(ws: WebSocket, msg: object) {
@@ -117,6 +119,7 @@ wss.on('connection', (ws) => {
   send(ws, { type: 'users', users: users.list() });
   send(ws, { type: 'plc', connected: plcConnected });
   send(ws, { type: 'snapshot', values });
+  app.onConnect?.((msg) => send(ws, msg));
 
   // Requests: { type, ...fields, reqId? }. With a reqId, the browser gets a 'result' reply.
   ws.on('message', async (raw) => {
@@ -182,6 +185,8 @@ async function handle(ws: WebSocket, session: Session, msg: any) {
       break;
 
     default:
+      // Anything else goes to the project's server logic (src/app.ts)
+      if (await app.handle?.(msg, session.role)) return;
       throw new Error(`Unknown request: ${msg.type}`);
   }
 
@@ -264,6 +269,17 @@ function canWrite(tagPath: unknown): boolean {
 async function main() {
   users.load();
 
+  app.start({
+    value: (name) => values[name],
+    write: async (tagPath, value) => {
+      if (!plcConnected) throw new Error('PLC not connected');
+      await driver.write(tagPath, value);
+    },
+    plcConnected: () => plcConnected,
+    broadcast,
+    dataDir: cfg.dataDir,
+  });
+
   await driver.start({
     onTags(list) {
       tags = new Map(list.map((t) => [t.name.toLowerCase(), t]));
@@ -279,6 +295,9 @@ async function main() {
     onStatus(connected) {
       plcConnected = connected;
       broadcast({ type: 'plc', connected });
+    },
+    onCycle() {
+      app.onCycle?.();
     },
   });
 

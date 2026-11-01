@@ -11,6 +11,7 @@ export interface DriverEvents {
   onTags(tags: TagInfo[]): void;                 // tag list loaded or changed; values arrive after this
   onValue(name: string, value: unknown): void;   // a tag's value changed
   onStatus(connected: boolean): void;            // PLC connection came up or went down
+  onCycle?(): void;                              // a full read of every tag finished (polling drivers)
 }
 
 export interface Driver {

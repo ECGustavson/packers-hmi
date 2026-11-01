@@ -27,6 +27,7 @@ export type ModbusOptions = {
   timeoutMs: number;       // per request
   lowWordFirst: boolean;   // 32-bit word order. AutomationDirect PLCs put the low word first.
   highByteFirst: boolean;  // STRING byte order. AutomationDirect puts the first character in the high byte.
+  maxGap: number;          // read through unused gaps up to this size instead of sending another request
   tagsFile: string;
 };
 
@@ -57,7 +58,6 @@ const RANGES: Partial<Record<DataType, [number, number]>> = {
 
 const MAX_REGISTERS = 120;   // per read request (protocol limit is 125)
 const MAX_BITS = 2000;       // per read request
-const MAX_GAP = 8;           // read through gaps this small rather than send another request
 const RECONNECT_MS = 2000;
 
 export class ModbusDriver implements Driver {
@@ -77,7 +77,7 @@ export class ModbusDriver implements Driver {
 
     const list = loadTags(this.opts.tagsFile);   // throws on a bad map, so mistakes show at startup
     for (const tag of list) this.tags.set(tag.name.toLowerCase(), tag);
-    this.blocks = buildBlocks(list);
+    this.blocks = buildBlocks(list, this.opts.maxGap);
 
     console.log(`Modbus: ${list.length} tags in ${this.blocks.length} read requests, ` +
       `${this.opts.host}:${this.opts.port} unit ${this.opts.unitId}`);
@@ -115,6 +115,7 @@ export class ModbusDriver implements Driver {
     try {
       await this.exclusive(() => this.poll());
       this.setConnected(true);
+      this.events.onCycle?.();
     } catch (err) {
       this.setConnected(false, err);
     }
@@ -250,7 +251,7 @@ function parseTag(name: string, e: TagEntry): ModbusTag {
 }
 
 // Group tags into as few read requests as possible
-function buildBlocks(tags: ModbusTag[]): Block[] {
+function buildBlocks(tags: ModbusTag[], maxGap: number): Block[] {
   const blocks: Block[] = [];
   const sorted = [...tags].sort((a, b) => a.table.localeCompare(b.table) || a.offset - b.offset);
 
@@ -259,7 +260,7 @@ function buildBlocks(tags: ModbusTag[]): Block[] {
     const block = blocks[blocks.length - 1];
     const end = tag.offset + tag.words;
     if (block && block.table === tag.table
-      && tag.offset - (block.start + block.count) <= MAX_GAP
+      && tag.offset - (block.start + block.count) <= maxGap
       && end - block.start <= limit) {
       block.count = Math.max(block.count, end - block.start);
       block.tags.push(tag);

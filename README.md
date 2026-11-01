@@ -1,4 +1,26 @@
-# React HMI template (TwinCAT ADS or Modbus TCP)
+# Packers HMI
+
+React HMI for the Packers fill stations: Productivity 2000 over Modbus TCP, stations 1–3.
+Built from the react-hmi template; the PLC contract is the handoff doc (`claude/hmi-handoff.md` in the
+Packers project).
+
+## Packers-specific parts
+
+- `server/tools/make-tags.mjs` builds `server/modbus-tags.json` from the handoff doc's address tables.
+  Change the tables or the station count there, then run `node tools/make-tags.mjs` in `server`.
+  Tag names: `Global.<Member>`, `Station<n>.<Member>`, and `Station<n>.<Member><i>` for ingredient
+  arrays (1 Regular, 2 Cozy, 3 Neutral, 4 Iso).
+- `server/src/app.ts` runs in the HMI server, so it works with no screen open:
+  - Heartbeat: `Global.WatchdogWord` counts up once a second.
+  - Recipe lookup: answers the PLC's `RequestSeq` handshake from the recipe library, `ResponseSeq` last.
+  - Manual UPC: screens send `{ type: 'manualUpc', station, upc }`; the server writes `ManualUPC`, then
+    `ManualSubmit`.
+  - Recipe library: sent to every screen as `{ type: 'recipes' }`. Supervisor and up can send
+    `recipes.save` (with `originalUpc` to edit) and `recipes.delete`.
+- `server/src/recipes.ts` stores recipes in `server/data/recipes.json` (kept across deploys, not in git).
+- Screens can only write what the tag map marks writable. Handshake and heartbeat tags are server-only.
+
+## From the template: React HMI (TwinCAT ADS or Modbus TCP)
 
 React + TypeScript screens in the browser, a small Node server that talks to the PLC.
 Set `DRIVER` in `.env`: `ads` for Beckhoff TwinCAT, `modbus` for Modbus TCP PLCs (AutomationDirect CLICK,
