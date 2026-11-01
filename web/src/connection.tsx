@@ -17,6 +17,7 @@ type Hmi = {
   request: (msg: object) => Promise<void>;   // send a request and wait for the server's answer
   loginOpen: boolean;
   setLoginOpen: (open: boolean) => void;
+  messages: Record<string, unknown>;  // latest message of each type the core doesn't handle (from src/app.ts)
 };
 
 const HmiContext = createContext<Hmi | null>(null);
@@ -34,6 +35,7 @@ export function HmiProvider({ children, url = `ws://${location.host}/ws` }:
   const [role, setRole] = useState<Role | null>(null);
   const [users, setUsers] = useState<User[]>([]);
   const [loginOpen, setLoginOpen] = useState(false);
+  const [messages, setMessages] = useState<Record<string, unknown>>({});
 
   const wsRef = useRef<WebSocket | null>(null);
   const nextReqId = useRef(1);
@@ -75,6 +77,7 @@ export function HmiProvider({ children, url = `ws://${location.host}/ws` }:
             break;
           }
           case 'error': console.error(msg.message); break;                                // rejected write
+          default: setMessages((m) => ({ ...m, [msg.type]: msg })); break;                 // project messages
         }
       };
     };
@@ -118,7 +121,7 @@ export function HmiProvider({ children, url = `ws://${location.host}/ws` }:
 
   return (
     <HmiContext.Provider value={{
-      values, serverConnected, connected: serverConnected && plcConnected, user, role, users, write, request, loginOpen, setLoginOpen }}>
+      values, serverConnected, connected: serverConnected && plcConnected, user, role, users, write, request, loginOpen, setLoginOpen, messages }}>
       {children}
     </HmiContext.Provider>
   );
@@ -165,4 +168,9 @@ export function useUserAdmin() {
       request({ type: 'users.update', id, ...changes }),
     remove: (id: string) => request({ type: 'users.delete', id }),
   };
+}
+
+// Latest message of a project-specific type sent by the server's src/app.ts, e.g. useMessage('recipes')
+export function useMessage<T = unknown>(type: string): T | undefined {
+  return useHmi().messages[type] as T | undefined;
 }

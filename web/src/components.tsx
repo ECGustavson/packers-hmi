@@ -33,10 +33,21 @@ export function AnalogReadout({ label, tag, decimals = 1 }:
   );
 }
 
-// ST_Analog, adjustable. Tap to open the numpad; range and units come from the PLC.
+// ST_Analog, adjustable, as a labelled row. Tap to open the numpad; range and units come from the PLC.
 // Writes <tag>.fValue only, which is the only member the server allows.
 export function SetpointEntry({ label, tag, decimals = 1, minRole = 'operator', holdMs = 0 }:
   { label: string; tag: string; decimals?: number; minRole?: Role; holdMs?: number }) {
+  const { value } = useTag(tag);
+  return (
+    <Row label={label} unit={isAnalog(value) ? value.sEU : ''}>
+      <AnalogEntry label={label} tag={tag} decimals={decimals} minRole={minRole} holdMs={holdMs} />
+    </Row>
+  );
+}
+
+// The entry field on its own, for tables and grids. Same behaviour as SetpointEntry.
+export function AnalogEntry({ label, tag, decimals = 1, minRole = 'operator', holdMs = 0, disabled = false }:
+  { label: string; tag: string; decimals?: number; minRole?: Role; holdMs?: number; disabled?: boolean }) {
   const { value, connected } = useTag(tag);
   const { write } = useTag(`${tag}.fValue`);
   const { can, promptLogin } = useSession();
@@ -45,8 +56,8 @@ export function SetpointEntry({ label, tag, decimals = 1, minRole = 'operator', 
   const allowed = can(minRole);
 
   return (
-    <Row label={label} unit={ok ? value.sEU : ''}>
-      <HoldButton className={allowed ? 'entry' : 'entry locked'} disabled={!connected || !ok}
+    <>
+      <HoldButton className={allowed ? 'entry' : 'entry locked'} disabled={!connected || !ok || disabled}
         holdMs={allowed ? holdMs : 0} onActivate={() => (allowed ? setOpen(true) : promptLogin())}>
         {!allowed && <LockIcon />}
         {ok ? value.fValue.toFixed(decimals) : '--'}
@@ -60,7 +71,24 @@ export function SetpointEntry({ label, tag, decimals = 1, minRole = 'operator', 
           onEnter={(v) => { write(v); setOpen(false); }}
           onCancel={() => setOpen(false)} />
       )}
-    </Row>
+    </>
+  );
+}
+
+// On/off setting (a writable BOOL that stays as set, not a one-shot command). Tap to flip it.
+export function Toggle({ tag, onLabel = 'On', offLabel = 'Off', minRole = 'operator', ariaLabel }:
+  { tag: string; onLabel?: string; offLabel?: string; minRole?: Role; ariaLabel?: string }) {
+  const { value, connected, write } = useTag(tag);
+  const { can, promptLogin } = useSession();
+  const allowed = can(minRole);
+  const on = value === true;
+  return (
+    <button className={`toggle${on ? ' on' : ''}${allowed ? '' : ' locked'}`} aria-pressed={on} aria-label={ariaLabel}
+      disabled={!connected || typeof value !== 'boolean'}
+      onClick={() => (allowed ? write(!on) : promptLogin())}>
+      {!allowed && <LockIcon />}
+      {on ? onLabel : offLabel}
+    </button>
   );
 }
 
@@ -132,7 +160,7 @@ function Row({ label, unit = '', wide = false, children }:
   );
 }
 
-function LockIcon() {
+export function LockIcon() {
   return (
     <svg className="lock" viewBox="0 0 16 16" aria-label="Locked" role="img">
       <rect x="3" y="7" width="10" height="8" rx="1.5" fill="currentColor" />

@@ -39,6 +39,8 @@ export function Numpad({ label, unit = '', value, min, max, decimals = 2, onEnte
   // Physical keyboard also works (handy when developing on a laptop)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // The pad owns the keyboard while open: stop Enter/Space from also clicking the button behind it
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape' || e.key === 'Backspace') e.preventDefault();
       if (/^[0-9]$/.test(e.key)) press(e.key);
       else if (e.key === '.') press('.');
       else if (e.key === '-' && min < 0) press('±');

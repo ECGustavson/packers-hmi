@@ -19,6 +19,19 @@ Packers project).
     `recipes.save` (with `originalUpc` to edit) and `recipes.delete`.
 - `server/src/recipes.ts` stores recipes in `server/data/recipes.json` (kept across deploys, not in git).
 - Screens can only write what the tag map marks writable. Handshake and heartbeat tags are server-only.
+- `server/recipes-seed.json` is the starting recipe library (84 recipes from the old 1280 database). It's copied
+  to `server/data/recipes.json` on first run only; after that, the library is whatever's in `data/`.
+- Screens are in `web/src/packers/`: Home, Station, Recipes, Outputs, Settings and Calibration, laid out for
+  the 1280x800 TN101. Code text (states, alarms, warnings, scan and calibration messages) is in `codes.ts`.
+
+Roles on the screens:
+
+| Action | Role |
+|---|---|
+| Start, Stop, Zero, Reset alarm, enter or reload a UPC | Operator |
+| Preact, tolerance, auto preact, time alarms, reset counts, recipe edits, hand/off/auto | Supervisor |
+| Process settings, calibration | Maintenance |
+| Users | Admin |
 
 ## From the template: React HMI (TwinCAT ADS or Modbus TCP)
 

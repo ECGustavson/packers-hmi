@@ -38,6 +38,8 @@ export function PinPad({ title, subtitle, submitLabel, onSubmit, onCancel }: {
   // Physical keyboard also works
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // The pad owns the keyboard while open: stop Enter/Space from also clicking the button behind it
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape' || e.key === 'Backspace') e.preventDefault();
       if (/^[0-9]$/.test(e.key)) press(e.key);
       else if (e.key === 'Backspace') back();
       else if (e.key === 'Enter') submit();

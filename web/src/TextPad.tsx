@@ -36,6 +36,8 @@ export function TextPad({ title, initial = '', maxLength = 24, allowEmpty = fals
   // Physical keyboard also works
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // The pad owns the keyboard while open: stop Enter/Space from also clicking the button behind it
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape' || e.key === 'Backspace') e.preventDefault();
       if (e.key === ' ') space();
       else if (/^[\x21-\x7e]$/.test(e.key)) {
         setText((t) => (t.length < maxLength ? t + e.key : t));
