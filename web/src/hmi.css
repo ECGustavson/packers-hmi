@@ -16,21 +16,21 @@ h1 { font-size: 1.4rem; margin: 0; }
 /* --- Buttons --- */
 button { min-height: 64px; font-size: 1.2rem; font-weight: 600; color: inherit;
   border: 2px solid #5b6167; border-radius: 6px; background: #eceef0; cursor: pointer; }
-button:disabled { opacity: 0.45; cursor: default; }
+button:disabled { opacity: 0.6; cursor: default; }
 button:focus-visible { outline: 3px solid #1f5fbf; outline-offset: 2px; }
 .buttons { display: flex; gap: 12px; margin-bottom: 20px; }
 .buttons button { flex: 1; }
 button.start:not(:disabled):not(.locked) { border-color: #2e9e44; }
 button.stop:not(:disabled):not(.locked) { border-color: #c62828; }
-button.locked { color: #4a4f54; border-style: dashed; }
+button.locked { color: #33373c; border-style: dashed; }
 .lock { width: 14px; height: 14px; margin-right: 6px; vertical-align: -1px; }
 
 /* --- Rows: label | value | units --- */
 .row { display: grid; grid-template-columns: 1fr 120px 60px; align-items: center;
   gap: 8px; padding: 10px 0; border-top: 1px solid #b4b8bc; }
 output { font: inherit; text-align: right; background: #eceef0; padding: 6px 8px; border-radius: 4px; }
-.unit { font-size: 0.85rem; color: #4a4f54; }
-.row.stale output, .row.stale button.entry { color: #8a8f94; }   /* last known value, PLC offline */
+.unit { font-size: 0.85rem; color: #33373c; }
+.row.stale output, .row.stale button.entry { color: #5d6268; }   /* last known value, PLC offline */
 
 /* Setpoint field: looks like an input, opens the numpad */
 button.entry { min-height: 44px; font: inherit; text-align: right; padding: 6px 8px;
@@ -39,7 +39,7 @@ button.entry.locked { background: #eceef0; border-style: dashed; }
 
 /* --- Account button in the header --- */
 button.session { min-height: 40px; padding: 4px 12px; font-size: 0.95rem; }
-.session-role { margin-left: 6px; font-size: 0.8rem; font-weight: 400; color: #4a4f54; }
+.session-role { margin-left: 6px; font-size: 0.8rem; font-weight: 400; color: #33373c; }
 
 /* --- Dialogs and keypads --- */
 .np-backdrop { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center;
@@ -48,7 +48,7 @@ button.session { min-height: 40px; padding: 4px 12px; font-size: 0.95rem; }
   padding: 16px; border-radius: 8px; background: #d4d6d8; box-sizing: border-box; }
 .np-wide { width: min(640px, calc(100vw - 24px)); }
 .np-head { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; }
-.np-small { font-size: 0.85rem; font-weight: 400; color: #4a4f54; }
+.np-small { font-size: 0.85rem; font-weight: 400; color: #33373c; }
 .np-display { margin-top: 10px; padding: 8px 12px; font-size: 1.8rem; text-align: right;
   background: #fff; border: 2px solid #5b6167; border-radius: 4px; }
 .np-display.invalid { border-color: #c62828; }
@@ -80,7 +80,7 @@ button.session { min-height: 40px; padding: 4px 12px; font-size: 0.95rem; }
   font-weight: 400; background: #eceef0; }
 .add-user { width: 100%; margin-top: 16px; }
 .field { display: grid; gap: 6px; margin-top: 14px; }
-.field label { font-size: 0.85rem; color: #4a4f54; }
+.field label { font-size: 0.85rem; color: #33373c; }
 .field button.entry { text-align: left; min-height: 52px; }
 .segmented { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
 .segmented button { min-height: 48px; font-size: 0.95rem; }

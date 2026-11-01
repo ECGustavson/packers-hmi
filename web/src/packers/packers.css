@@ -10,7 +10,7 @@
 .status-chip.ok { background: #bcc8bd; }
 .status-chip.bad { background: #e0a100; font-weight: 600; }
 .status-chip.warn { background: #f2d27a; font-weight: 600; }
-.clock { font-size: 0.95rem; color: #4a4f54; white-space: nowrap; }
+.clock { font-size: 0.95rem; color: #33373c; white-space: nowrap; }
 button.back { min-height: 40px; padding: 0 12px; font-size: 0.95rem; }
 .app-main { overflow-y: auto; padding: 16px; box-sizing: border-box; }
 .app-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding: 8px 16px; background: #eceef0; border-top: 1px solid #b4b8bc; }
@@ -19,38 +19,38 @@ button.nav.selected { background: #1f5fbf; border-color: #1f5fbf; color: #fff; }
 
 /* --- Shared --- */
 .panel { background: #eceef0; border-radius: 8px; padding: 14px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
-.panel h2 { margin: 0; font-size: 1.1rem; color: #4a4f54; font-weight: 600; }
-.hint { margin: 0; font-size: 0.85rem; color: #4a4f54; }
+.panel h2 { margin: 0; font-size: 1.1rem; color: #33373c; font-weight: 600; }
+.hint { margin: 0; font-size: 0.85rem; color: #33373c; }
 .msg { margin: 0; font-size: 0.9rem; font-weight: 600; }
 .msg.error { color: #b3261e; }
 .msg.warning { color: #7a5200; }
-.label { font-size: 0.8rem; color: #4a4f54; }
+.label { font-size: 0.8rem; color: #33373c; }
 .chips { display: flex; gap: 4px; }
 .chips.right { justify-content: flex-end; }
-.chip { font-size: 0.75rem; font-weight: 600; padding: 3px 7px; border-radius: 4px; color: #6b7076; border: 1px solid #9ca1a6; }
+.chip { font-size: 0.75rem; font-weight: 600; padding: 3px 7px; border-radius: 4px; color: #4c5157; border: 1px solid #9ca1a6; }
 .chip.on { background: #3b4046; color: #fff; border-color: #3b4046; }
 .chip.alert { background: #b3261e; color: #fff; border-color: #b3261e; }
 .recipe-name { font-size: 1.05rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .recipe-name.big { font-size: 1.4rem; }
-.upc { font-size: 0.85rem; color: #4a4f54; font-variant-numeric: tabular-nums; }
+.upc { font-size: 0.85rem; color: #33373c; font-variant-numeric: tabular-nums; }
 .weight { display: flex; align-items: baseline; justify-content: flex-end; gap: 8px; padding: 8px 14px; background: #fff; border: 2px solid #5b6167; border-radius: 6px; }
 .weight .value { font-size: 52px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
 .weight.large .value { font-size: 76px; }
-.weight .eu, .eu { font-size: 1rem; color: #4a4f54; }
+.weight .eu, .eu { font-size: 1rem; color: #33373c; }
 .pill { font-size: 1.15rem; font-weight: 700; padding: 10px 14px; border-radius: 6px; }
 .pill.idle { background: #d4d6d8; }
 .pill.waiting { background: #f2d27a; }
 .pill.running { background: #2e7d3a; color: #fff; }
 .pill.alarm { background: #b3261e; color: #fff; }
 .notes { display: flex; flex-direction: column; gap: 4px; min-height: 22px; }
-.note { font-size: 0.9rem; color: #4a4f54; }
+.note { font-size: 0.9rem; color: #33373c; }
 .note.alarm { color: #b3261e; font-weight: 700; }
 .note.warning { color: #7a5200; font-weight: 700; }
 .note.info { color: #1f4f9f; font-weight: 600; }
 button.secondary { min-height: 52px; padding: 0 16px; font-size: 1rem; }
 button.secondary.wide { width: 100%; }
 button.primary { min-height: 56px; padding: 0 18px; background: #1f5fbf; border-color: #1f5fbf; color: #fff; }
-button.primary:disabled { background: #e4e6e8; color: #8a8f94; border-color: #9ca1a6; }
+button.primary:disabled { background: #e4e6e8; color: #5d6268; border-color: #9ca1a6; }
 .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: auto; }
 .app .row { grid-template-columns: minmax(0, 1fr) 140px 44px; }
 .spinner { display: inline-block; width: 18px; height: 18px; margin-right: 10px; vertical-align: -3px; border: 3px solid #9ca1a6; border-top-color: #1f5fbf; border-radius: 50%; animation: spin 0.9s linear infinite; }
@@ -70,7 +70,7 @@ button.primary:disabled { background: #e4e6e8; color: #8a8f94; border-color: #9c
 .step.done { background: #3b4046; color: #fff; }
 .step.filling { background: #2e7d3a; color: #fff; }
 .step.pending { background: #fff; border: 1px solid #5b6167; padding: 4px 1px; }
-.step.unused { color: #6b7076; border: 1px dashed #9ca1a6; padding: 4px 1px; }
+.step.unused { color: #4c5157; border: 1px dashed #9ca1a6; padding: 4px 1px; }
 .card-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: auto; }
 button.open { min-height: 52px; font-size: 1.05rem; }
 
@@ -81,14 +81,14 @@ button.open { min-height: 52px; font-size: 1.05rem; }
 .recipe-actions { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
 .ing-table { width: 100%; border-collapse: collapse; }
 .ing-table th, .ing-table td { padding: 6px 6px; text-align: left; }
-.ing-table thead th { font-size: 0.8rem; color: #4a4f54; font-weight: 600; }
+.ing-table thead th { font-size: 0.8rem; color: #33373c; font-weight: 600; }
 .ing-table tbody th { font-size: 1.05rem; }
 .ing-table .num { text-align: right; font-variant-numeric: tabular-nums; }
 .ing-table td.strong { font-weight: 700; }
 .ing-table button.entry { width: 100%; min-height: 46px; }
 .ing-table tr.filling { background: #d3ead6; }
-.ing-table tr.unused { color: #8a8f94; }
-.sub-weights { display: flex; justify-content: space-between; font-size: 0.9rem; color: #4a4f54; font-variant-numeric: tabular-nums; }
+.ing-table tr.unused { color: #5d6268; }
+.sub-weights { display: flex; justify-content: space-between; font-size: 0.9rem; color: #33373c; font-variant-numeric: tabular-nums; }
 .counts { display: flex; justify-content: space-between; font-size: 0.95rem; }
 
 /* --- Recipes --- */
@@ -96,7 +96,7 @@ button.open { min-height: 52px; font-size: 1.05rem; }
 .list-panel { min-height: 0; }
 .list-tools { display: flex; gap: 8px; }
 button.search { flex: 1; min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 14px; font-size: 1rem; font-weight: 400; text-align: left; background: #fff; }
-.count { font-size: 0.85rem; color: #4a4f54; }
+.count { font-size: 0.85rem; color: #33373c; }
 .list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
 button.item { flex-shrink: 0; min-height: 52px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 0 14px; font-size: 1rem; text-align: left; background: #fff; border-color: #b4b8bc; }
 button.item.selected { background: #1f5fbf; border-color: #1f5fbf; color: #fff; }
@@ -120,7 +120,7 @@ button.tab.selected { background: #1f5fbf; border-color: #1f5fbf; color: #fff; }
 button.tab.selected .tab-flag { color: #ffe08a; }
 .hoa-table { width: 100%; border-collapse: collapse; }
 .hoa-table th, .hoa-table td { padding: 8px; text-align: left; font-size: 1.05rem; }
-.hoa-table thead th { font-size: 0.85rem; color: #4a4f54; font-weight: 600; }
+.hoa-table thead th { font-size: 0.85rem; color: #33373c; font-weight: 600; }
 .hoa-table tr.not-auto { background: #f6e3a8; }
 .hoa-table td.strong { font-weight: 700; }
 .hoa-table .lamp { display: inline-block; width: 16px; height: 16px; vertical-align: -2px; }
@@ -134,7 +134,7 @@ button.mode.current.force { background: #b3261e; border-color: #b3261e; }
 .settings .row label { font-size: 0.95rem; }
 .station-settings { width: 100%; border-collapse: collapse; }
 .station-settings th, .station-settings td { padding: 6px 4px; text-align: left; }
-.station-settings thead th { font-size: 0.8rem; color: #4a4f54; font-weight: 600; }
+.station-settings thead th { font-size: 0.8rem; color: #33373c; font-weight: 600; }
 .station-settings button.secondary { min-height: 46px; font-size: 0.95rem; }
 
 /* --- Calibration --- */
@@ -144,5 +144,10 @@ button.mode.current.force { background: #b3261e; border-color: #b3261e; }
 .cal-prompt.done { border-color: #2e7d3a; color: #1d5c29; }
 .cal-prompt.failed { border-color: #b3261e; color: #b3261e; }
 .cal-run .actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.batches { font-size: 0.95rem; color: #4a4f54; margin-top: auto; }
+.batches { font-size: 0.95rem; color: #33373c; margin-top: auto; }
 .card-actions { margin-top: 0; }
+
+/* Recipe picker dialog */
+.picker-tools { margin-top: 10px; }
+.picker-list { max-height: 52vh; margin-top: 10px; }
+.np-actions.single { grid-template-columns: 1fr; }

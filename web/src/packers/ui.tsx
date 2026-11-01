@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useHmi, useMessage, useSession, useTag } from '../connection';
 import { isAnalog } from '../types';
 import { TextPad } from '../TextPad';
+import { Modal } from '../Modal';
 import { LockIcon } from '../components';
 import { fillingIndex, INGREDIENTS, STATE } from './codes';
 
@@ -76,10 +77,11 @@ export function Chip({ on, children, alert = false }: { on: boolean; children: s
   return <span className={`chip${on ? (alert ? ' alert' : ' on') : ''}`}>{children}</span>;
 }
 
-// --- Manual UPC entry --------------------------------------------------------------------------
+// --- Manual recipe selection ------------------------------------------------------------------
 
-// Sends a UPC to the PLC as if it were scanned. The PLC then looks it up through the server.
-export function ManualUpcButton({ n, label = 'Enter UPC', upc }: { n: number; label?: string; upc?: string }) {
+// Pick a recipe from the library and send its UPC to the PLC, the same as scanning it.
+// With `upc`, it re-sends that UPC instead (Reload recipe).
+export function ManualUpcButton({ n, label = 'Choose recipe', upc }: { n: number; label?: string; upc?: string }) {
   const { connected, request } = useHmi();
   const { can, promptLogin } = useSession();
   const [open, setOpen] = useState(false);
@@ -99,7 +101,43 @@ export function ManualUpcButton({ n, label = 'Enter UPC', upc }: { n: number; la
         {!allowed && <LockIcon />}{label}
       </button>
       {error && <span className="msg error">{error}</span>}
-      {open && <TextPad title={`UPC for Station ${n}`} maxLength={15} onEnter={send} onCancel={() => setOpen(false)} />}
+      {open && <RecipePicker title={`Choose recipe for Station ${n}`} onPick={(r) => send(r.upc)} onCancel={() => setOpen(false)} />}
     </>
+  );
+}
+
+// Searchable recipe list in a dialog
+function RecipePicker({ title, onPick, onCancel }: { title: string; onPick: (r: Recipe) => void; onCancel: () => void }) {
+  const recipes = useRecipes();
+  const [search, setSearch] = useState('');
+  const [typing, setTyping] = useState(false);
+  const q = search.trim().toLowerCase();
+  const shown = q ? recipes.filter((r) => r.name.toLowerCase().includes(q) || r.upc.toLowerCase().includes(q)) : recipes;
+
+  return (
+    <Modal label={title} onClose={onCancel} wide>
+      <div className="np-head"><span>{title}</span><span className="np-small">{shown.length} of {recipes.length}</span></div>
+      <div className="list-tools picker-tools">
+        <button className="search" onClick={() => setTyping(true)}>
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M12 12l4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+          {search || 'Search name or UPC'}
+        </button>
+        {search && <button className="secondary" onClick={() => setSearch('')}>Clear</button>}
+      </div>
+      <div className="list picker-list" role="listbox" aria-label="Recipes">
+        {shown.map((r) => (
+          <button key={r.upc} role="option" aria-selected={false} className="item" onClick={() => onPick(r)}>
+            <span className="item-name">{r.name}</span>
+            <span className="item-upc">{r.upc}</span>
+          </button>
+        ))}
+        {shown.length === 0 && <p className="hint">No recipes match.</p>}
+      </div>
+      <div className="np-actions single"><button className="np-fn" onClick={onCancel}>Cancel</button></div>
+      {typing && (
+        <TextPad title="Search" initial={search} maxLength={30} allowEmpty
+          onEnter={(t) => { setSearch(t); setTyping(false); }} onCancel={() => setTyping(false)} />
+      )}
+    </Modal>
   );
 }
