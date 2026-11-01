@@ -1,0 +1,15 @@
+{
+  "// Modbus tag map": "Used when DRIVER=modbus. Keys starting with // are comments.",
+  "// Names": "Any name you like; screens use it as the tag. These match the demo screen.",
+  "// Addresses": "CLICK PLC addresses shown (C1 = 016385, DS1 = 400001, DD1 = 416385, DF1 = 428673). Check yours in the PLC software.",
+  "// Types": "BOOL (coils 0xxxxx, inputs 1xxxxx), INT, UINT, DINT, UDINT, REAL, STRING (registers 3xxxxx, 4xxxxx).",
+  "// Strings": "STRING also needs length, the max characters. Example: { \"address\": \"400101\", \"type\": \"STRING\", \"length\": 20, \"writable\": true }",
+  "// Analog": "Add min, max and eu to show a number as ST_Analog (for SetpointEntry and AnalogReadout).",
+
+  "GVL_HMI.bStartCmd":   { "address": "000100", "writable": true },
+  "GVL_HMI.bStopCmd":    { "address": "000101", "writable": true },
+  "GVL_HMI.bRunning":    { "address": "000102" },
+  "GVL_HMI.nBatchCount": { "address": "400129", "type": "DINT" },
+  "GVL_HMI.stSpeedSP":   { "address": "400141", "type": "REAL", "writable": true, "min": 0, "max": 500, "eu": "ft/min" },
+  "GVL_HMI.stSpeedPV":   { "address": "400153", "type": "REAL", "min": 0, "max": 600, "eu": "ft/min" }
+}
