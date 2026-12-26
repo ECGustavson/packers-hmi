@@ -20,4 +20,7 @@ export interface Driver {
   // Write one value. `path` is a tag name, or `<struct tag>.<value member>`. The server checks
   // permissions and the write rule before calling this; the driver checks the value fits the type.
   write(path: string, value: unknown): Promise<void>;
+  // Optional: write several values in order with nothing else on the connection in between
+  // (a handshake). Drivers without it get the writes one at a time.
+  writeMany?(items: { path: string; value: unknown }[]): Promise<void>;
 }

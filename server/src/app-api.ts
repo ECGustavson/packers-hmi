@@ -7,6 +7,8 @@ import { Role } from './roles';
 export type AppContext = {
   value(name: string): unknown;                         // latest value of a tag
   write(tagPath: string, value: unknown): Promise<void>; // trusted write: skips the screens' write rule
+  // Trusted writes in order, back to back (nothing else on the PLC connection in between). For handshakes.
+  writeMany(items: { path: string; value: unknown }[]): Promise<void>;
   plcConnected(): boolean;
   broadcast(msg: object): void;                          // send to every open screen
   dataDir: string;                                       // folder for files that survive deploys

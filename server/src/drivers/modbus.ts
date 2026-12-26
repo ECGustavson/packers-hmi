@@ -87,22 +87,44 @@ export class ModbusDriver implements Driver {
   }
 
   async write(path: string, value: unknown) {
+    await this.writeMany([{ path, value }]);
+  }
+
+  // Writes in the order given, as one turn on the connection: no poll runs in between, so a
+  // handshake goes out in a few milliseconds instead of one poll cycle per value. Registers that
+  // follow each other in both the list and the PLC's address space go out as a single request
+  // (e.g. 8 setpoints = 1 request). Values are all checked before anything is sent.
+  async writeMany(items: { path: string; value: unknown }[]) {
     if (!this.connected) throw new Error('PLC not connected');
 
-    // A plain tag, or <analog tag>.fValue (the server has already checked which member)
-    const p = path.toLowerCase();
-    const tag = this.tags.get(p) ?? this.tags.get(p.slice(0, p.lastIndexOf('.')));
-    if (!tag) throw new Error(`Unknown tag: ${path}`);
+    const ops: { table: Table; offset: number; data: number[] | boolean }[] = [];
+    for (const { path, value } of items) {
+      // A plain tag, or <analog tag>.fValue (the server has already checked which member)
+      const p = path.toLowerCase();
+      const tag = this.tags.get(p) ?? this.tags.get(p.slice(0, p.lastIndexOf('.')));
+      if (!tag) throw new Error(`Unknown tag: ${path}`);
 
-    await this.exclusive(async () => {
       if (tag.table === 'coil') {
         if (typeof value !== 'boolean') throw new Error(`${tag.name} needs TRUE or FALSE`);
-        await this.client.writeCoil(tag.offset, value);
-        return;
+        ops.push({ table: 'coil', offset: tag.offset, data: value });
+        continue;
       }
       const registers = encode(tag, value, this.opts);
-      if (registers.length === 1) await this.client.writeRegister(tag.offset, registers[0]);
-      else await this.client.writeRegisters(tag.offset, registers);
+      const last = ops[ops.length - 1];
+      if (last && last.table === tag.table && Array.isArray(last.data)
+          && last.offset + last.data.length === tag.offset && last.data.length + registers.length <= MAX_REGISTERS) {
+        last.data.push(...registers);
+      } else {
+        ops.push({ table: tag.table, offset: tag.offset, data: registers });
+      }
+    }
+
+    await this.exclusive(async () => {
+      for (const op of ops) {
+        if (typeof op.data === 'boolean') await this.client.writeCoil(op.offset, op.data);
+        else if (op.data.length === 1) await this.client.writeRegister(op.offset, op.data[0]);
+        else await this.client.writeRegisters(op.offset, op.data);
+      }
     });
   }
 

@@ -275,6 +275,11 @@ async function main() {
       if (!plcConnected) throw new Error('PLC not connected');
       await driver.write(tagPath, value);
     },
+    writeMany: async (items) => {
+      if (!plcConnected) throw new Error('PLC not connected');
+      if (driver.writeMany) await driver.writeMany(items);
+      else for (const { path, value } of items) await driver.write(path, value);
+    },
     plcConnected: () => plcConnected,
     broadcast,
     dataDir: cfg.dataDir,

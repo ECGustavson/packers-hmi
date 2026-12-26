@@ -58,6 +58,7 @@ function checkRequests() {
 }
 
 // Order matters: the reply first, ResponseSeq last. The PLC acts when ResponseSeq matches.
+// Sent as one writeMany so no poll runs between the writes (one write per poll took ~5 s).
 async function answer(n: number, seq: number) {
   busy[n] = true;
   const station = `Station${n}`;
@@ -65,16 +66,18 @@ async function answer(n: number, seq: number) {
   const recipe = upc ? recipes.find(upc) : undefined;
 
   try {
+    const writes: { path: string; value: unknown }[] = [];
     if (recipe) {
-      await ctx.write(`${station}.PendingName`, recipe.name);
+      writes.push({ path: `${station}.PendingName`, value: recipe.name });
       for (let i = 0; i < INGREDIENTS.length; i++) {
-        await ctx.write(`${station}.PendingSetpoint${i + 1}`, recipe.setpoints[i]);
+        writes.push({ path: `${station}.PendingSetpoint${i + 1}`, value: recipe.setpoints[i] });
       }
-      await ctx.write(`${station}.ResponseFound`, 1);
+      writes.push({ path: `${station}.ResponseFound`, value: 1 });
     } else {
-      await ctx.write(`${station}.ResponseFound`, 2);
+      writes.push({ path: `${station}.ResponseFound`, value: 2 });
     }
-    await ctx.write(`${station}.ResponseSeq`, seq);
+    writes.push({ path: `${station}.ResponseSeq`, value: seq });   // last: the commit
+    await ctx.writeMany(writes);
     console.log(`Station ${n}: UPC "${upc}" ${recipe ? `found (${recipe.name})` : 'not found'} [seq ${seq}]`);
   } catch (err) {
     // No retry: the PLC times out (ScanStatus 420) and the operator scans again
