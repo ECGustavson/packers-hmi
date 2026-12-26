@@ -158,32 +158,33 @@ cd server && npm i && npm start       # needs an ADS route to the PLC
 cd web && npm i && npm run dev        # open the URL Vite prints
 ```
 
-## One-time IPC setup
+## Packers HMI PC (Debian 13, GNOME)
+
+The PC pulls the code from GitHub and builds it itself, so commit and push first. One-time setup, on the PC:
 
 ```
-sudo apt install nodejs npm rsync
-sudo mkdir -p /opt/hmi && sudo chown $USER /opt/hmi
+sudo apt install git
+sudo git clone https://github.com/ECGustavson/packers-hmi.git /opt/hmi
+nmcli device                                   # find the PLC-side NIC name
+sudo bash /opt/hmi/deploy/setup-debian.sh <kiosk-user> <plc-nic> 192.168.20.1/24 <plc-ip>
+sudo reboot
 ```
 
-Run `deploy/deploy.sh` once (next section), then on the IPC:
+`setup-debian.sh` gives the PLC NIC a static IP (no gateway), installs Node 24 and Chromium, builds the
+HMI, installs the `hmi` service, points `server/.env` at the PLC, and sets GDM auto-login with Chromium
+full screen on the HMI (no blanking, lock screen or GNOME on-screen keyboard). Safe to run again.
+
+The first-run Admin PIN is in the log: `journalctl -u hmi | grep 'First run'`.
+
+To update after pushing changes:
 
 ```
-cp /opt/hmi/server/.env.example /opt/hmi/server/.env    # edit if needed
-sudo cp /opt/hmi/deploy/hmi.service /etc/systemd/system/
-sudo systemctl enable --now hmi
+sudo bash /opt/hmi/deploy/update.sh
 ```
 
-If a remote panel can't connect, open port 3000 in the IPC firewall.
+To get out of the kiosk for maintenance, SSH in and run `pkill -f kiosk.sh; pkill chromium` (it comes back at next login).
 
-## Deploy and update
-
-From your laptop:
-
-```
-./deploy/deploy.sh user@192.168.1.50
-```
-
-It builds the frontend, copies everything to `/opt/hmi`, installs packages and restarts the service.
+`deploy/deploy.sh` (rsync from a laptop) and the Docker scripts below still work for other machines.
 
 ## Check the service
 
