@@ -10,7 +10,7 @@ import { RecipesScreen } from './packers/RecipesScreen';
 import { OutputsScreen } from './packers/OutputsScreen';
 import { SettingsScreen } from './packers/SettingsScreen';
 import { CalibrationScreen } from './packers/CalibrationScreen';
-import { gl } from './packers/ui';
+import { gl, useDyesNotInAuto } from './packers/ui';
 import './packers/packers.css';
 
 type Screen = { id: 'home' } | { id: 'station'; n: number } | { id: 'recipes' } | { id: 'outputs' }
@@ -71,6 +71,7 @@ export default function App() {
 function Header({ title, onBack, onManageUsers }: { title: string; onBack?: () => void; onManageUsers: () => void }) {
   const { serverConnected, connected, values } = useHmi();
   const ok = (member: string) => connected && values[gl(member)] === true;
+  const dyesNotInAuto = useDyesNotInAuto();   // shared by all stations, so flagged up here
 
   return (
     <header className="app-header">
@@ -84,6 +85,7 @@ function Header({ title, onBack, onManageUsers }: { title: string; onBack?: () =
         <span className={ok('SolenoidsOK') ? 'status-chip ok' : 'status-chip bad'}>Solenoids</span>
         <span className={ok('CommsOK') ? 'status-chip ok' : 'status-chip bad'}>PLC sees HMI</span>
         {values[gl('CalActive')] === true && <span className="status-chip warn">Calibrating</span>}
+        {connected && dyesNotInAuto && <span className="status-chip warn">Dyes not in Auto</span>}
       </div>
       <Clock />
       <SessionButton onManageUsers={onManageUsers} />

@@ -4,7 +4,9 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'fs';
 import path from 'path';
 
-export const INGREDIENTS = ['Regular', 'Cozy', 'Neutral', 'Iso'] as const;
+// Handoff doc ingredient table: 1-4 bulk, 5-8 dyes (dyes only run on the color station)
+export const INGREDIENTS = ['Regular', 'Cozy', 'Neutral', 'Iso', 'Red', 'Blue', 'Yellow', 'Black'] as const;
+export const BULK = 4;
 
 export type Recipe = {
   upc: string;
@@ -31,6 +33,19 @@ export class RecipeStore {
       console.log(`Recipes: first run, copied ${path.basename(this.seedFile)} in as the starting library`);
     }
     if (existsSync(this.file)) this.recipes = JSON.parse(readFileSync(this.file, 'utf8'));
+
+    // Recipes saved before the dyes were added have 4 setpoints: add the dyes at 0
+    let padded = 0;
+    for (const r of this.recipes) {
+      if (r.setpoints.length < INGREDIENTS.length) {
+        r.setpoints = [...r.setpoints, ...Array(INGREDIENTS.length - r.setpoints.length).fill(0)];
+        padded++;
+      }
+    }
+    if (padded) {
+      this.write();
+      console.log(`Recipes: added dye setpoints (0 g) to ${padded} older recipes`);
+    }
     console.log(`Recipes: ${this.recipes.length} loaded`);
   }
 
@@ -87,8 +102,9 @@ export class RecipeStore {
       }
       return v;
     });
-    if (setpoints.every((v) => v <= 5)) {
-      throw new Error('At least one ingredient needs more than 5 g (the PLC skips anything at 5 g or less)');
+    // The PLC alarms (301) when no bulk ingredient runs. Dyes alone aren't a batch.
+    if (setpoints.slice(0, BULK).every((v) => v <= 0)) {
+      throw new Error(`At least one of ${INGREDIENTS.slice(0, BULK).join(', ')} needs a weight`);
     }
     return { upc, name, setpoints };
   }

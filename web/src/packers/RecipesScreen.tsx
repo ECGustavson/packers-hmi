@@ -7,11 +7,16 @@ import { LockIcon } from '../components';
 import { Modal } from '../Modal';
 import { Numpad } from '../Numpad';
 import { TextPad } from '../TextPad';
-import { INGREDIENTS } from './codes';
+import { BULK, INGREDIENTS } from './codes';
 import { Recipe, useRecipes } from './ui';
 
 const EDIT_ROLE = 'supervisor';
-const blank = (): Recipe => ({ upc: '', name: '', setpoints: [0, 0, 0, 0] });
+const zeros = () => INGREDIENTS.map(() => 0);
+const GROUPS = [
+  { title: 'Bulk', from: 0, to: BULK },
+  { title: 'Dyes (color station only)', from: BULK, to: INGREDIENTS.length },
+];
+const blank = (): Recipe => ({ upc: '', name: '', setpoints: zeros() });
 
 export function RecipesScreen() {
   const recipes = useRecipes();
@@ -50,7 +55,7 @@ export function RecipesScreen() {
 
   const edit = (change: Partial<Recipe>) => {
     if (!canEdit) return promptLogin();
-    setDraft({ ...(shown ?? blank()), ...change, setpoints: [...(change.setpoints ?? shown?.setpoints ?? [0, 0, 0, 0])] });
+    setDraft({ ...(shown ?? blank()), ...change, setpoints: [...(change.setpoints ?? shown?.setpoints ?? zeros())] });
   };
 
   const save = async () => {
@@ -118,17 +123,25 @@ export function RecipesScreen() {
                 {!canEdit && <LockIcon />}{shown.upc || 'Tap to enter'}
               </button>
             </div>
-            <div className="amounts">
-              {INGREDIENTS.map((ing, i) => (
-                <div key={ing} className="amount">
-                  <label>{ing}</label>
-                  <button className={canEdit ? 'entry' : 'entry locked'} onClick={field(i)}>
-                    {!canEdit && <LockIcon />}{shown.setpoints[i].toFixed(1)} <span className="eu">g</span>
-                  </button>
+            {GROUPS.map(({ title, from, to }) => (
+              <div key={title} className="amount-group">
+                <div className="label">{title}</div>
+                <div className="amounts">
+                  {INGREDIENTS.slice(from, to).map((ing, k) => {
+                    const i = from + k;
+                    return (
+                      <div key={ing} className="amount">
+                        <label>{ing}</label>
+                        <button className={canEdit ? 'entry' : 'entry locked'} onClick={field(i)}>
+                          {!canEdit && <LockIcon />}{(shown.setpoints[i] ?? 0).toFixed(1)} <span className="eu">g</span>
+                        </button>
+                      </div>
+                    );
+                  })}
                 </div>
-              ))}
-            </div>
-            <p className="hint">Enter 0 for an ingredient this recipe doesn't use. The PLC skips anything at 5 g or less.</p>
+              </div>
+            ))}
+            <p className="hint">Enter 0 for anything this recipe doesn't use. A station skips an ingredient whose setpoint isn't above its preact. Dyes run only on the color station.</p>
             {error && <p className="msg error">{error}</p>}
 
             <div className="editor-actions">

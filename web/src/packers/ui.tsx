@@ -6,7 +6,7 @@ import { isAnalog } from '../types';
 import { TextPad } from '../TextPad';
 import { Modal } from '../Modal';
 import { LockIcon } from '../components';
-import { fillingIndex, INGREDIENTS, STATE } from './codes';
+import { BULK, fillingIndex, INGREDIENTS, STATE, STATIONS } from './codes';
 
 // Tag names (see server/tools/make-tags.mjs)
 export const st = (n: number, member: string) => `Station${n}.${member}`;
@@ -41,15 +41,36 @@ export function useRecipes(): Recipe[] {
 export function useStation(n: number) {
   const { values } = useHmi();
   const state = values[st(n, 'BatchState')];
-  const autoFb = INGREDIENTS.map((_, i) => values[st(n, `OutFbAuto${i + 1}`)]);
+  const colors = values[st(n, 'EnableColors')] === true;
   return {
     state,
     idle: state === STATE.idle,
     alarmCode: values[st(n, 'AlarmCode')],
     warningCode: values[st(n, 'WarningCode')],
-    // Any valve not in Auto (handoff doc section 9: always show this clearly)
-    notInAuto: autoFb.some((v) => v === false),
+    colors,
+    // Ingredients this station runs: bulk only, or bulk and dyes on the color station (indexes 0-7)
+    ingredients: INGREDIENTS.map((_, i) => i).filter((i) => colors || i < BULK),
+    // This station's bulk valves not in Auto (handoff doc section 9: always show this clearly).
+    // The dye valves are shared, so they're flagged once, by useDyesNotInAuto.
+    notInAuto: notInAuto(values, n, 0, BULK),
   };
+}
+
+// The dye valves (5-8) are shared by every station, so any station's feedback will do
+export function useDyesNotInAuto(): boolean {
+  const { values } = useHmi();
+  return notInAuto(values, STATIONS[0], BULK, INGREDIENTS.length);
+}
+
+function notInAuto(values: Record<string, unknown>, n: number, from: number, to: number): boolean {
+  for (let i = from; i < to; i++) if (values[st(n, `OutFbAuto${i + 1}`)] === false) return true;
+  return false;
+}
+
+// Station with colors (EnableColors), or 0 for none
+export function useColorStation(): number {
+  const { values } = useHmi();
+  return STATIONS.find((n) => values[st(n, 'EnableColors')] === true) ?? 0;
 }
 
 // done / filling / pending / unused, per ingredient

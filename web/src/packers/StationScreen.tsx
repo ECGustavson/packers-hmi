@@ -2,8 +2,11 @@
 
 import { AnalogEntry, CommandButton, Toggle } from '../components';
 import { useHmi } from '../connection';
-import { alarmText, INGREDIENTS, scanText, stateText, warningText, zeroText } from './codes';
-import { Chip, fmt, ManualUpcButton, st, stateClass, useIngredientSteps, useStation, useValue } from './ui';
+import { alarmText, INGREDIENTS, isDye, scanText, STATE, stateText, warningText, zeroText } from './codes';
+import { Chip, fmt, ManualUpcButton, st, stateClass, useColorStation, useIngredientSteps, useStation, useValue } from './ui';
+
+// Who may move the color station (the handoff doc doesn't say; change here if operators should)
+const COLOR_ROLE = 'supervisor';
 
 export function StationScreen({ n }: { n: number }) {
   const { connected, values } = useHmi();
@@ -39,7 +42,7 @@ export function StationScreen({ n }: { n: number }) {
           {source === 1 || source === 2 ? <div className="note">Last request: {source === 1 ? 'scanner' : 'manual entry'}</div> : null}
         </div>
 
-        <table className="ing-table">
+        <table className={s.ingredients.length > 4 ? 'ing-table compact' : 'ing-table'}>
           <thead>
             <tr>
               <th scope="col">Ingredient</th>
@@ -52,11 +55,12 @@ export function StationScreen({ n }: { n: number }) {
             </tr>
           </thead>
           <tbody>
-            {INGREDIENTS.map((ing, idx) => {
+            {s.ingredients.map((idx) => {
               const i = idx + 1;
+              const ing = INGREDIENTS[idx];
               return (
-                <tr key={ing} className={`ing ${steps[idx]}`}>
-                  <th scope="row">{ing}</th>
+                <tr key={ing} className={`ing ${steps[idx]}${isDye(idx) ? ' dye-row' : ''}`}>
+                  <th scope="row">{isDye(idx) && <span className={`swatch ${ing.toLowerCase()}`} aria-hidden="true" />}{ing}</th>
                   <td className="num">{fmt(v(`IngSetpoint${i}`))}</td>
                   <td className="num strong">{fmt(v(`IngActual${i}`))}</td>
                   <td className="num">{fmt(v(`IngOverrun${i}`))}</td>
@@ -68,7 +72,10 @@ export function StationScreen({ n }: { n: number }) {
             })}
           </tbody>
         </table>
-        <p className="hint">All weights in grams. Setpoints come from the recipe. Preact and tolerance belong to this station.</p>
+        <p className="hint">
+          All weights in grams. Setpoints come from the recipe. Preact and tolerance belong to this station.
+          {!s.colors && ' Dyes run only on the color station.'}
+        </p>
       </section>
 
       <section className="panel side">
@@ -95,6 +102,8 @@ export function StationScreen({ n }: { n: number }) {
           {typeof zeroResult === 'number' && zeroResult !== 0 && <div className="note warning">{zeroText(zeroResult)}</div>}
         </div>
 
+        <ColorStation n={n} />
+
         <div className="counts">
           <span>Batches <strong>{fmt(v('BatchCount'), 0)}</strong></span>
           <span>Alarms <strong>{fmt(v('AlarmCount'), 0)}</strong></span>
@@ -107,6 +116,34 @@ export function StationScreen({ n }: { n: number }) {
           <CommandButton tag={st(n, 'StopBatch')} className="stop" disabled={s.idle}>Stop</CommandButton>
         </div>
       </section>
+    </div>
+  );
+}
+
+// Color station toggle (handoff doc section 10). One-shot; the PLC accepts it only when this station
+// and the current color station are both Idle, and otherwise drops it silently, so the button is greyed
+// out unless that's true.
+function ColorStation({ n }: { n: number }) {
+  const { values } = useHmi();
+  const s = useStation(n);
+  const current = useColorStation();
+  const other = current !== 0 && current !== n ? current : 0;
+  const otherIdle = !other || values[st(other, 'BatchState')] === STATE.idle;
+
+  const status = s.colors ? 'This is the color station'
+    : current ? `Colors are on Station ${current}` : 'No station has colors';
+  const blocked = !s.idle ? 'Stop this station first' : !otherIdle ? `Station ${other} must be Idle` : '';
+
+  return (
+    <div className="color-station">
+      <div>
+        <div className="label">Colors</div>
+        <div className="color-status">{status}</div>
+        {blocked && <div className="note">{blocked}</div>}
+      </div>
+      <CommandButton tag={st(n, 'EnableColorsCmd')} className="secondary" minRole={COLOR_ROLE} disabled={!!blocked}>
+        {s.colors ? 'Disable colors' : 'Make color station'}
+      </CommandButton>
     </div>
   );
 }

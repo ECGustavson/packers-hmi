@@ -2,7 +2,7 @@
 
 import { CommandButton } from '../components';
 import { useHmi } from '../connection';
-import { alarmText, INGREDIENTS, scanText, STATE, STATIONS, stateText, warningText } from './codes';
+import { alarmText, INGREDIENTS, isDye, scanText, STATE, STATIONS, stateText, warningText } from './codes';
 import { Chip, fmt, num, st, stateClass, useIngredientSteps, useStation, useValue } from './ui';
 
 export function HomeScreen({ onOpen }: { onOpen: (n: number) => void }) {
@@ -32,6 +32,7 @@ function StationCard({ n, onOpen }: { n: number; onOpen: () => void }) {
       <div className="card-head">
         <h2>Station {n}</h2>
         <div className="chips">
+          {s.colors && <Chip on>Colors</Chip>}
           <Chip on={motion}>Motion</Chip>
           <Chip on={fault} alert>Fault</Chip>
         </div>
@@ -48,9 +49,9 @@ function StationCard({ n, onOpen }: { n: number; onOpen: () => void }) {
       </div>
 
       <div className="steps">
-        {INGREDIENTS.map((ing, i) => (
-          <div key={ing} className={`step ${steps[i]}`}>
-            <span className="step-name">{ing}</span>
+        {s.ingredients.map((i) => (
+          <div key={i} className={`step ${steps[i]}${isDye(i) ? ` dye ${INGREDIENTS[i].toLowerCase()}` : ''}`}>
+            <span className="step-name">{INGREDIENTS[i]}</span>
             <span className="step-amount">{steps[i] === 'unused' ? '—' : grams(values[st(n, `IngSetpoint${i + 1}`)])}</span>
           </div>
         ))}

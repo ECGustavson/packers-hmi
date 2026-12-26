@@ -6,10 +6,17 @@ Packers project).
 
 ## Packers-specific parts
 
-- `server/tools/make-tags.mjs` builds `server/modbus-tags.json` from the handoff doc's address tables.
-  Change the tables or the station count there, then run `node tools/make-tags.mjs` in `server`.
+- `server/tools/make-tags.mjs` builds `server/modbus-tags.json` from the PLC's tag export,
+  `plc/ExportTags_basic.csv`. Productivity Suite assigns the HmiStation addresses itself and reassigns them
+  all when a member is added, so after any PLC tag change: export the tags (Basic, CSV) over that file, run
+  `node tools/make-tags.mjs` in `server`, commit both files and restart the server. The script stops without
+  writing anything if a member the HMI uses is missing or has no address. The script itself only lists which
+  members the HMI uses, which the screens may write, and the ranges of settings.
   Tag names: `Global.<Member>`, `Station<n>.<Member>`, and `Station<n>.<Member><i>` for ingredient
-  arrays (1 Regular, 2 Cozy, 3 Neutral, 4 Iso).
+  arrays (1 Regular, 2 Cozy, 3 Neutral, 4 Iso; dyes 5 Red, 6 Blue, 7 Yellow, 8 Black).
+- Colors: dyes run only on the color station (`EnableColors`). The station screen's "Make color station" /
+  "Disable colors" button sends `EnableColorsCmd` and is greyed out unless the stations involved are Idle.
+  The dye valves are shared, so every Outputs tab lists them and the header shows "Dyes not in Auto".
 - `server/src/app.ts` runs in the HMI server, so it works with no screen open:
   - Heartbeat: `Global.WatchdogWord` counts up once a second.
   - Recipe lookup: answers the PLC's `RequestSeq` handshake from the recipe library, `ResponseSeq` last.
@@ -21,6 +28,7 @@ Packers project).
 - Screens can only write what the tag map marks writable. Handshake and heartbeat tags are server-only.
 - `server/recipes-seed.json` is the starting recipe library (84 recipes from the old 1280 database). It's copied
   to `server/data/recipes.json` on first run only; after that, the library is whatever's in `data/`.
+  Recipes have 8 setpoints; a library saved with 4 gets the dyes added at 0 g the next time the server starts.
 - Screens are in `web/src/packers/`: Home, Station, Recipes, Outputs, Settings and Calibration, laid out for
   the 1280x800 TN101. Code text (states, alarms, warnings, scan and calibration messages) is in `codes.ts`.
 
@@ -29,7 +37,7 @@ Roles on the screens:
 | Action | Role |
 |---|---|
 | Start, Stop, Zero, Reset alarm, enter or reload a UPC | Operator |
-| Preact, tolerance, auto preact, time alarms, reset counts, recipe edits, hand/off/auto | Supervisor |
+| Preact, tolerance, auto preact, time alarms, reset counts, recipe edits, hand/off/auto, color station | Supervisor |
 | Process settings, calibration | Maintenance |
 | Users | Admin |
 

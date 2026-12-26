@@ -1,5 +1,5 @@
 {
-  "// Generated": "by tools/make-tags.mjs from the PLC handoff doc. Edit that script, not this file.",
+  "// Generated": "by tools/make-tags.mjs from plc/ExportTags_basic.csv. Re-export and re-run; don't edit this file.",
   "Global.CommsOK": {
     "address": "000001"
   },
@@ -184,339 +184,594 @@
     "writable": true
   },
   "Station1.AlarmReset": {
-    "address": "000113",
+    "address": "000112",
     "writable": true
   },
   "Station1.CycleReset": {
-    "address": "000119",
+    "address": "000118",
     "writable": true
   },
   "Station1.ZeroCmd": {
-    "address": "000125",
+    "address": "000124",
     "writable": true
   },
   "Station1.TareCmd": {
-    "address": "000131",
+    "address": "000130",
     "writable": true
   },
   "Station1.Motion": {
-    "address": "000137"
+    "address": "000136"
   },
   "Station1.Fault": {
-    "address": "000143"
+    "address": "000142"
   },
   "Station1.IngActive1": {
-    "address": "000407"
+    "address": "000148"
   },
   "Station1.IngActive2": {
-    "address": "000408"
+    "address": "000149"
   },
   "Station1.IngActive3": {
-    "address": "000409"
+    "address": "000150"
   },
   "Station1.IngActive4": {
-    "address": "000410"
+    "address": "000151"
+  },
+  "Station1.IngActive5": {
+    "address": "000152"
+  },
+  "Station1.IngActive6": {
+    "address": "000153"
+  },
+  "Station1.IngActive7": {
+    "address": "000154"
+  },
+  "Station1.IngActive8": {
+    "address": "000155"
   },
   "Station1.IngCall1": {
-    "address": "000431"
+    "address": "000196"
   },
   "Station1.IngCall2": {
-    "address": "000432"
+    "address": "000197"
   },
   "Station1.IngCall3": {
-    "address": "000433"
+    "address": "000198"
   },
   "Station1.IngCall4": {
-    "address": "000434"
+    "address": "000199"
+  },
+  "Station1.IngCall5": {
+    "address": "000200"
+  },
+  "Station1.IngCall6": {
+    "address": "000201"
+  },
+  "Station1.IngCall7": {
+    "address": "000202"
+  },
+  "Station1.IngCall8": {
+    "address": "000203"
   },
   "Station1.AutoCalcEnable1": {
-    "address": "000455",
+    "address": "000244",
     "writable": true
   },
   "Station1.AutoCalcEnable2": {
-    "address": "000456",
+    "address": "000245",
     "writable": true
   },
   "Station1.AutoCalcEnable3": {
-    "address": "000457",
+    "address": "000246",
     "writable": true
   },
   "Station1.AutoCalcEnable4": {
-    "address": "000458",
+    "address": "000247",
+    "writable": true
+  },
+  "Station1.AutoCalcEnable5": {
+    "address": "000248",
+    "writable": true
+  },
+  "Station1.AutoCalcEnable6": {
+    "address": "000249",
+    "writable": true
+  },
+  "Station1.AutoCalcEnable7": {
+    "address": "000250",
+    "writable": true
+  },
+  "Station1.AutoCalcEnable8": {
+    "address": "000251",
     "writable": true
   },
   "Station1.EnableTimeAlarms": {
-    "address": "000479",
+    "address": "000292",
     "writable": true
   },
   "Station1.ManualSubmit": {
-    "address": "000485"
+    "address": "000298"
   },
   "Station1.LoadPending": {
-    "address": "000491"
+    "address": "000304"
   },
   "Station1.OutCmdAuto1": {
-    "address": "000497",
+    "address": "000310",
     "writable": true
   },
   "Station1.OutCmdAuto2": {
-    "address": "000498",
+    "address": "000311",
     "writable": true
   },
   "Station1.OutCmdAuto3": {
-    "address": "000499",
+    "address": "000312",
     "writable": true
   },
   "Station1.OutCmdAuto4": {
-    "address": "000500",
+    "address": "000313",
+    "writable": true
+  },
+  "Station1.OutCmdAuto5": {
+    "address": "000314",
+    "writable": true
+  },
+  "Station1.OutCmdAuto6": {
+    "address": "000315",
+    "writable": true
+  },
+  "Station1.OutCmdAuto7": {
+    "address": "000316",
+    "writable": true
+  },
+  "Station1.OutCmdAuto8": {
+    "address": "000317",
     "writable": true
   },
   "Station1.OutCmdHandOn1": {
-    "address": "000521",
+    "address": "000358",
     "writable": true
   },
   "Station1.OutCmdHandOn2": {
-    "address": "000522",
+    "address": "000359",
     "writable": true
   },
   "Station1.OutCmdHandOn3": {
-    "address": "000523",
+    "address": "000360",
     "writable": true
   },
   "Station1.OutCmdHandOn4": {
-    "address": "000524",
+    "address": "000361",
+    "writable": true
+  },
+  "Station1.OutCmdHandOn5": {
+    "address": "000362",
+    "writable": true
+  },
+  "Station1.OutCmdHandOn6": {
+    "address": "000363",
+    "writable": true
+  },
+  "Station1.OutCmdHandOn7": {
+    "address": "000364",
+    "writable": true
+  },
+  "Station1.OutCmdHandOn8": {
+    "address": "000365",
     "writable": true
   },
   "Station1.OutCmdHandOff1": {
-    "address": "000545",
+    "address": "000406",
     "writable": true
   },
   "Station1.OutCmdHandOff2": {
-    "address": "000546",
+    "address": "000407",
     "writable": true
   },
   "Station1.OutCmdHandOff3": {
-    "address": "000547",
+    "address": "000408",
     "writable": true
   },
   "Station1.OutCmdHandOff4": {
-    "address": "000548",
+    "address": "000409",
+    "writable": true
+  },
+  "Station1.OutCmdHandOff5": {
+    "address": "000410",
+    "writable": true
+  },
+  "Station1.OutCmdHandOff6": {
+    "address": "000411",
+    "writable": true
+  },
+  "Station1.OutCmdHandOff7": {
+    "address": "000412",
+    "writable": true
+  },
+  "Station1.OutCmdHandOff8": {
+    "address": "000413",
     "writable": true
   },
   "Station1.OutFbAuto1": {
-    "address": "000569"
+    "address": "000454"
   },
   "Station1.OutFbAuto2": {
-    "address": "000570"
+    "address": "000455"
   },
   "Station1.OutFbAuto3": {
-    "address": "000571"
+    "address": "000456"
   },
   "Station1.OutFbAuto4": {
-    "address": "000572"
+    "address": "000457"
+  },
+  "Station1.OutFbAuto5": {
+    "address": "000458"
+  },
+  "Station1.OutFbAuto6": {
+    "address": "000459"
+  },
+  "Station1.OutFbAuto7": {
+    "address": "000460"
+  },
+  "Station1.OutFbAuto8": {
+    "address": "000461"
   },
   "Station1.OutFbHandOn1": {
-    "address": "000593"
+    "address": "000502"
   },
   "Station1.OutFbHandOn2": {
-    "address": "000594"
+    "address": "000503"
   },
   "Station1.OutFbHandOn3": {
-    "address": "000595"
+    "address": "000504"
   },
   "Station1.OutFbHandOn4": {
-    "address": "000596"
+    "address": "000505"
+  },
+  "Station1.OutFbHandOn5": {
+    "address": "000506"
+  },
+  "Station1.OutFbHandOn6": {
+    "address": "000507"
+  },
+  "Station1.OutFbHandOn7": {
+    "address": "000508"
+  },
+  "Station1.OutFbHandOn8": {
+    "address": "000509"
   },
   "Station1.OutFbHandOff1": {
-    "address": "000617"
+    "address": "000550"
   },
   "Station1.OutFbHandOff2": {
-    "address": "000618"
+    "address": "000551"
   },
   "Station1.OutFbHandOff3": {
-    "address": "000619"
+    "address": "000552"
   },
   "Station1.OutFbHandOff4": {
-    "address": "000620"
+    "address": "000553"
+  },
+  "Station1.OutFbHandOff5": {
+    "address": "000554"
+  },
+  "Station1.OutFbHandOff6": {
+    "address": "000555"
+  },
+  "Station1.OutFbHandOff7": {
+    "address": "000556"
+  },
+  "Station1.OutFbHandOff8": {
+    "address": "000557"
   },
   "Station1.OutState1": {
-    "address": "000641"
+    "address": "000598"
   },
   "Station1.OutState2": {
-    "address": "000642"
+    "address": "000599"
   },
   "Station1.OutState3": {
-    "address": "000643"
+    "address": "000600"
   },
   "Station1.OutState4": {
-    "address": "000644"
+    "address": "000601"
+  },
+  "Station1.OutState5": {
+    "address": "000602"
+  },
+  "Station1.OutState6": {
+    "address": "000603"
+  },
+  "Station1.OutState7": {
+    "address": "000604"
+  },
+  "Station1.OutState8": {
+    "address": "000605"
+  },
+  "Station1.EnableColors": {
+    "address": "000646"
+  },
+  "Station1.EnableColorsCmd": {
+    "address": "000652",
+    "writable": true
   },
   "Station1.BatchState": {
     "address": "400100",
     "type": "UINT"
   },
   "Station1.AlarmCode": {
-    "address": "400116",
+    "address": "400106",
     "type": "UINT"
   },
   "Station1.WarningCode": {
-    "address": "400123",
+    "address": "400112",
     "type": "UINT"
   },
   "Station1.BatchCount": {
-    "address": "400129",
+    "address": "400118",
     "type": "DINT"
   },
   "Station1.AlarmCount": {
-    "address": "400141",
+    "address": "400130",
     "type": "DINT"
   },
   "Station1.DisplayedWeight": {
-    "address": "400153",
+    "address": "400142",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station1.GrossWeight": {
-    "address": "400167",
+    "address": "400154",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station1.NetWeight": {
-    "address": "400179",
+    "address": "400166",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station1.TareWeight": {
-    "address": "400191",
+    "address": "400178",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station1.ZeroResult": {
-    "address": "400203",
+    "address": "400190",
     "type": "DINT"
   },
   "Station1.IngSetpoint1": {
-    "address": "400215",
+    "address": "400202",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station1.IngSetpoint2": {
-    "address": "400217",
+    "address": "400204",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station1.IngSetpoint3": {
-    "address": "400219",
+    "address": "400206",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station1.IngSetpoint4": {
-    "address": "400221",
+    "address": "400208",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station1.IngSetpoint5": {
+    "address": "400210",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station1.IngSetpoint6": {
+    "address": "400212",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station1.IngSetpoint7": {
+    "address": "400214",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station1.IngSetpoint8": {
+    "address": "400216",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station1.IngActual1": {
-    "address": "400263",
+    "address": "400298",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station1.IngActual2": {
-    "address": "400265",
+    "address": "400300",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station1.IngActual3": {
-    "address": "400267",
+    "address": "400302",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station1.IngActual4": {
-    "address": "400269",
+    "address": "400304",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station1.IngActual5": {
+    "address": "400306",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station1.IngActual6": {
+    "address": "400308",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station1.IngActual7": {
+    "address": "400310",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station1.IngActual8": {
+    "address": "400312",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station1.IngOverrun1": {
-    "address": "400311",
+    "address": "400394",
     "type": "REAL",
     "min": -10000,
     "max": 10000,
     "eu": "g"
   },
   "Station1.IngOverrun2": {
-    "address": "400313",
+    "address": "400396",
     "type": "REAL",
     "min": -10000,
     "max": 10000,
     "eu": "g"
   },
   "Station1.IngOverrun3": {
-    "address": "400315",
+    "address": "400398",
     "type": "REAL",
     "min": -10000,
     "max": 10000,
     "eu": "g"
   },
   "Station1.IngOverrun4": {
-    "address": "400317",
+    "address": "400400",
+    "type": "REAL",
+    "min": -10000,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station1.IngOverrun5": {
+    "address": "400402",
+    "type": "REAL",
+    "min": -10000,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station1.IngOverrun6": {
+    "address": "400404",
+    "type": "REAL",
+    "min": -10000,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station1.IngOverrun7": {
+    "address": "400406",
+    "type": "REAL",
+    "min": -10000,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station1.IngOverrun8": {
+    "address": "400408",
     "type": "REAL",
     "min": -10000,
     "max": 10000,
     "eu": "g"
   },
   "Station1.IngVariance1": {
-    "address": "400359",
+    "address": "400490",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station1.IngVariance2": {
-    "address": "400361",
+    "address": "400492",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station1.IngVariance3": {
-    "address": "400363",
+    "address": "400494",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station1.IngVariance4": {
-    "address": "400365",
+    "address": "400496",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station1.IngVariance5": {
+    "address": "400498",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station1.IngVariance6": {
+    "address": "400500",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station1.IngVariance7": {
+    "address": "400502",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station1.IngVariance8": {
+    "address": "400504",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station1.Preact1": {
-    "address": "400455",
+    "address": "400586",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -524,7 +779,7 @@
     "eu": "g"
   },
   "Station1.Preact2": {
-    "address": "400457",
+    "address": "400588",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -532,7 +787,7 @@
     "eu": "g"
   },
   "Station1.Preact3": {
-    "address": "400459",
+    "address": "400590",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -540,7 +795,39 @@
     "eu": "g"
   },
   "Station1.Preact4": {
-    "address": "400461",
+    "address": "400592",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station1.Preact5": {
+    "address": "400594",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station1.Preact6": {
+    "address": "400596",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station1.Preact7": {
+    "address": "400598",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station1.Preact8": {
+    "address": "400600",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -548,7 +835,7 @@
     "eu": "g"
   },
   "Station1.Tolerance1": {
-    "address": "400503",
+    "address": "400682",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -556,7 +843,7 @@
     "eu": "g"
   },
   "Station1.Tolerance2": {
-    "address": "400505",
+    "address": "400684",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -564,7 +851,7 @@
     "eu": "g"
   },
   "Station1.Tolerance3": {
-    "address": "400507",
+    "address": "400686",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -572,7 +859,39 @@
     "eu": "g"
   },
   "Station1.Tolerance4": {
-    "address": "400509",
+    "address": "400688",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station1.Tolerance5": {
+    "address": "400690",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station1.Tolerance6": {
+    "address": "400692",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station1.Tolerance7": {
+    "address": "400694",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station1.Tolerance8": {
+    "address": "400696",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -580,63 +899,79 @@
     "eu": "g"
   },
   "Station1.RequestSeq": {
-    "address": "400551",
+    "address": "400778",
     "type": "UINT"
   },
   "Station1.PendingSetpoint1": {
-    "address": "400557",
+    "address": "400784",
     "type": "REAL"
   },
   "Station1.PendingSetpoint2": {
-    "address": "400559",
+    "address": "400786",
     "type": "REAL"
   },
   "Station1.PendingSetpoint3": {
-    "address": "400561",
+    "address": "400788",
     "type": "REAL"
   },
   "Station1.PendingSetpoint4": {
-    "address": "400563",
+    "address": "400790",
+    "type": "REAL"
+  },
+  "Station1.PendingSetpoint5": {
+    "address": "400792",
+    "type": "REAL"
+  },
+  "Station1.PendingSetpoint6": {
+    "address": "400794",
+    "type": "REAL"
+  },
+  "Station1.PendingSetpoint7": {
+    "address": "400796",
+    "type": "REAL"
+  },
+  "Station1.PendingSetpoint8": {
+    "address": "400798",
     "type": "REAL"
   },
   "Station1.ResponseFound": {
-    "address": "400605",
+    "address": "400880",
     "type": "UINT"
   },
   "Station1.ResponseSeq": {
-    "address": "400611",
+    "address": "400886",
     "type": "UINT"
   },
   "Station1.ScanStatus": {
-    "address": "400617",
+    "address": "400892",
     "type": "UINT"
   },
   "Station1.LastSource": {
-    "address": "400623",
+    "address": "400898",
     "type": "UINT"
   },
   "Station1.ActiveUPC": {
-    "address": "400629",
+    "address": "400904",
     "type": "STRING",
     "length": 15
   },
   "Station1.ManualUPC": {
-    "address": "400677",
+    "address": "400952",
     "type": "STRING",
     "length": 15
   },
   "Station1.RequestUPC": {
-    "address": "400725",
+    "address": "401000",
     "type": "STRING",
     "length": 15
   },
   "Station1.ActiveName": {
-    "address": "400773",
+    "address": "401048",
     "type": "STRING",
     "length": 30
   },
   "Station1.PendingName": {
-    "address": "400863",
+    "address": "401138",
     "type": "STRING",
     "length": 30
   },
@@ -649,339 +984,594 @@
     "writable": true
   },
   "Station2.AlarmReset": {
-    "address": "000114",
+    "address": "000113",
     "writable": true
   },
   "Station2.CycleReset": {
-    "address": "000120",
+    "address": "000119",
     "writable": true
   },
   "Station2.ZeroCmd": {
-    "address": "000126",
+    "address": "000125",
     "writable": true
   },
   "Station2.TareCmd": {
-    "address": "000132",
+    "address": "000131",
     "writable": true
   },
   "Station2.Motion": {
-    "address": "000138"
+    "address": "000137"
   },
   "Station2.Fault": {
-    "address": "000144"
+    "address": "000143"
   },
   "Station2.IngActive1": {
-    "address": "000411"
+    "address": "000156"
   },
   "Station2.IngActive2": {
-    "address": "000412"
+    "address": "000157"
   },
   "Station2.IngActive3": {
-    "address": "000413"
+    "address": "000158"
   },
   "Station2.IngActive4": {
-    "address": "000414"
+    "address": "000159"
+  },
+  "Station2.IngActive5": {
+    "address": "000160"
+  },
+  "Station2.IngActive6": {
+    "address": "000161"
+  },
+  "Station2.IngActive7": {
+    "address": "000162"
+  },
+  "Station2.IngActive8": {
+    "address": "000163"
   },
   "Station2.IngCall1": {
-    "address": "000435"
+    "address": "000204"
   },
   "Station2.IngCall2": {
-    "address": "000436"
+    "address": "000205"
   },
   "Station2.IngCall3": {
-    "address": "000437"
+    "address": "000206"
   },
   "Station2.IngCall4": {
-    "address": "000438"
+    "address": "000207"
+  },
+  "Station2.IngCall5": {
+    "address": "000208"
+  },
+  "Station2.IngCall6": {
+    "address": "000209"
+  },
+  "Station2.IngCall7": {
+    "address": "000210"
+  },
+  "Station2.IngCall8": {
+    "address": "000211"
   },
   "Station2.AutoCalcEnable1": {
-    "address": "000459",
+    "address": "000252",
     "writable": true
   },
   "Station2.AutoCalcEnable2": {
-    "address": "000460",
+    "address": "000253",
     "writable": true
   },
   "Station2.AutoCalcEnable3": {
-    "address": "000461",
+    "address": "000254",
     "writable": true
   },
   "Station2.AutoCalcEnable4": {
-    "address": "000462",
+    "address": "000255",
+    "writable": true
+  },
+  "Station2.AutoCalcEnable5": {
+    "address": "000256",
+    "writable": true
+  },
+  "Station2.AutoCalcEnable6": {
+    "address": "000257",
+    "writable": true
+  },
+  "Station2.AutoCalcEnable7": {
+    "address": "000258",
+    "writable": true
+  },
+  "Station2.AutoCalcEnable8": {
+    "address": "000259",
     "writable": true
   },
   "Station2.EnableTimeAlarms": {
-    "address": "000480",
+    "address": "000293",
     "writable": true
   },
   "Station2.ManualSubmit": {
-    "address": "000486"
+    "address": "000299"
   },
   "Station2.LoadPending": {
-    "address": "000492"
+    "address": "000305"
   },
   "Station2.OutCmdAuto1": {
-    "address": "000501",
+    "address": "000318",
     "writable": true
   },
   "Station2.OutCmdAuto2": {
-    "address": "000502",
+    "address": "000319",
     "writable": true
   },
   "Station2.OutCmdAuto3": {
-    "address": "000503",
+    "address": "000320",
     "writable": true
   },
   "Station2.OutCmdAuto4": {
-    "address": "000504",
+    "address": "000321",
+    "writable": true
+  },
+  "Station2.OutCmdAuto5": {
+    "address": "000322",
+    "writable": true
+  },
+  "Station2.OutCmdAuto6": {
+    "address": "000323",
+    "writable": true
+  },
+  "Station2.OutCmdAuto7": {
+    "address": "000324",
+    "writable": true
+  },
+  "Station2.OutCmdAuto8": {
+    "address": "000325",
     "writable": true
   },
   "Station2.OutCmdHandOn1": {
-    "address": "000525",
+    "address": "000366",
     "writable": true
   },
   "Station2.OutCmdHandOn2": {
-    "address": "000526",
+    "address": "000367",
     "writable": true
   },
   "Station2.OutCmdHandOn3": {
-    "address": "000527",
+    "address": "000368",
     "writable": true
   },
   "Station2.OutCmdHandOn4": {
-    "address": "000528",
+    "address": "000369",
+    "writable": true
+  },
+  "Station2.OutCmdHandOn5": {
+    "address": "000370",
+    "writable": true
+  },
+  "Station2.OutCmdHandOn6": {
+    "address": "000371",
+    "writable": true
+  },
+  "Station2.OutCmdHandOn7": {
+    "address": "000372",
+    "writable": true
+  },
+  "Station2.OutCmdHandOn8": {
+    "address": "000373",
     "writable": true
   },
   "Station2.OutCmdHandOff1": {
-    "address": "000549",
+    "address": "000414",
     "writable": true
   },
   "Station2.OutCmdHandOff2": {
-    "address": "000550",
+    "address": "000415",
     "writable": true
   },
   "Station2.OutCmdHandOff3": {
-    "address": "000551",
+    "address": "000416",
     "writable": true
   },
   "Station2.OutCmdHandOff4": {
-    "address": "000552",
+    "address": "000417",
+    "writable": true
+  },
+  "Station2.OutCmdHandOff5": {
+    "address": "000418",
+    "writable": true
+  },
+  "Station2.OutCmdHandOff6": {
+    "address": "000419",
+    "writable": true
+  },
+  "Station2.OutCmdHandOff7": {
+    "address": "000420",
+    "writable": true
+  },
+  "Station2.OutCmdHandOff8": {
+    "address": "000421",
     "writable": true
   },
   "Station2.OutFbAuto1": {
-    "address": "000573"
+    "address": "000462"
   },
   "Station2.OutFbAuto2": {
-    "address": "000574"
+    "address": "000463"
   },
   "Station2.OutFbAuto3": {
-    "address": "000575"
+    "address": "000464"
   },
   "Station2.OutFbAuto4": {
-    "address": "000576"
+    "address": "000465"
+  },
+  "Station2.OutFbAuto5": {
+    "address": "000466"
+  },
+  "Station2.OutFbAuto6": {
+    "address": "000467"
+  },
+  "Station2.OutFbAuto7": {
+    "address": "000468"
+  },
+  "Station2.OutFbAuto8": {
+    "address": "000469"
   },
   "Station2.OutFbHandOn1": {
-    "address": "000597"
+    "address": "000510"
   },
   "Station2.OutFbHandOn2": {
-    "address": "000598"
+    "address": "000511"
   },
   "Station2.OutFbHandOn3": {
-    "address": "000599"
+    "address": "000512"
   },
   "Station2.OutFbHandOn4": {
-    "address": "000600"
+    "address": "000513"
+  },
+  "Station2.OutFbHandOn5": {
+    "address": "000514"
+  },
+  "Station2.OutFbHandOn6": {
+    "address": "000515"
+  },
+  "Station2.OutFbHandOn7": {
+    "address": "000516"
+  },
+  "Station2.OutFbHandOn8": {
+    "address": "000517"
   },
   "Station2.OutFbHandOff1": {
-    "address": "000621"
+    "address": "000558"
   },
   "Station2.OutFbHandOff2": {
-    "address": "000622"
+    "address": "000559"
   },
   "Station2.OutFbHandOff3": {
-    "address": "000623"
+    "address": "000560"
   },
   "Station2.OutFbHandOff4": {
-    "address": "000624"
+    "address": "000561"
+  },
+  "Station2.OutFbHandOff5": {
+    "address": "000562"
+  },
+  "Station2.OutFbHandOff6": {
+    "address": "000563"
+  },
+  "Station2.OutFbHandOff7": {
+    "address": "000564"
+  },
+  "Station2.OutFbHandOff8": {
+    "address": "000565"
   },
   "Station2.OutState1": {
-    "address": "000645"
+    "address": "000606"
   },
   "Station2.OutState2": {
-    "address": "000646"
+    "address": "000607"
   },
   "Station2.OutState3": {
-    "address": "000647"
+    "address": "000608"
   },
   "Station2.OutState4": {
-    "address": "000648"
+    "address": "000609"
+  },
+  "Station2.OutState5": {
+    "address": "000610"
+  },
+  "Station2.OutState6": {
+    "address": "000611"
+  },
+  "Station2.OutState7": {
+    "address": "000612"
+  },
+  "Station2.OutState8": {
+    "address": "000613"
+  },
+  "Station2.EnableColors": {
+    "address": "000647"
+  },
+  "Station2.EnableColorsCmd": {
+    "address": "000653",
+    "writable": true
   },
   "Station2.BatchState": {
     "address": "400101",
     "type": "UINT"
   },
   "Station2.AlarmCode": {
-    "address": "400117",
+    "address": "400107",
     "type": "UINT"
   },
   "Station2.WarningCode": {
-    "address": "400124",
+    "address": "400113",
     "type": "UINT"
   },
   "Station2.BatchCount": {
-    "address": "400131",
+    "address": "400120",
     "type": "DINT"
   },
   "Station2.AlarmCount": {
-    "address": "400143",
+    "address": "400132",
     "type": "DINT"
   },
   "Station2.DisplayedWeight": {
-    "address": "400155",
+    "address": "400144",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station2.GrossWeight": {
-    "address": "400169",
+    "address": "400156",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station2.NetWeight": {
-    "address": "400181",
+    "address": "400168",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station2.TareWeight": {
-    "address": "400193",
+    "address": "400180",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station2.ZeroResult": {
-    "address": "400205",
+    "address": "400192",
     "type": "DINT"
   },
   "Station2.IngSetpoint1": {
-    "address": "400223",
+    "address": "400218",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station2.IngSetpoint2": {
-    "address": "400225",
+    "address": "400220",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station2.IngSetpoint3": {
-    "address": "400227",
+    "address": "400222",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station2.IngSetpoint4": {
-    "address": "400229",
+    "address": "400224",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station2.IngSetpoint5": {
+    "address": "400226",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station2.IngSetpoint6": {
+    "address": "400228",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station2.IngSetpoint7": {
+    "address": "400230",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station2.IngSetpoint8": {
+    "address": "400232",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station2.IngActual1": {
-    "address": "400271",
+    "address": "400314",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station2.IngActual2": {
-    "address": "400273",
+    "address": "400316",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station2.IngActual3": {
-    "address": "400275",
+    "address": "400318",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station2.IngActual4": {
-    "address": "400277",
+    "address": "400320",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station2.IngActual5": {
+    "address": "400322",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station2.IngActual6": {
+    "address": "400324",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station2.IngActual7": {
+    "address": "400326",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station2.IngActual8": {
+    "address": "400328",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station2.IngOverrun1": {
-    "address": "400319",
+    "address": "400410",
     "type": "REAL",
     "min": -10000,
     "max": 10000,
     "eu": "g"
   },
   "Station2.IngOverrun2": {
-    "address": "400321",
+    "address": "400412",
     "type": "REAL",
     "min": -10000,
     "max": 10000,
     "eu": "g"
   },
   "Station2.IngOverrun3": {
-    "address": "400323",
+    "address": "400414",
     "type": "REAL",
     "min": -10000,
     "max": 10000,
     "eu": "g"
   },
   "Station2.IngOverrun4": {
-    "address": "400325",
+    "address": "400416",
+    "type": "REAL",
+    "min": -10000,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station2.IngOverrun5": {
+    "address": "400418",
+    "type": "REAL",
+    "min": -10000,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station2.IngOverrun6": {
+    "address": "400420",
+    "type": "REAL",
+    "min": -10000,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station2.IngOverrun7": {
+    "address": "400422",
+    "type": "REAL",
+    "min": -10000,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station2.IngOverrun8": {
+    "address": "400424",
     "type": "REAL",
     "min": -10000,
     "max": 10000,
     "eu": "g"
   },
   "Station2.IngVariance1": {
-    "address": "400367",
+    "address": "400506",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station2.IngVariance2": {
-    "address": "400369",
+    "address": "400508",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station2.IngVariance3": {
-    "address": "400371",
+    "address": "400510",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station2.IngVariance4": {
-    "address": "400373",
+    "address": "400512",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station2.IngVariance5": {
+    "address": "400514",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station2.IngVariance6": {
+    "address": "400516",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station2.IngVariance7": {
+    "address": "400518",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station2.IngVariance8": {
+    "address": "400520",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station2.Preact1": {
-    "address": "400463",
+    "address": "400602",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -989,7 +1579,7 @@
     "eu": "g"
   },
   "Station2.Preact2": {
-    "address": "400465",
+    "address": "400604",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -997,7 +1587,7 @@
     "eu": "g"
   },
   "Station2.Preact3": {
-    "address": "400467",
+    "address": "400606",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -1005,7 +1595,39 @@
     "eu": "g"
   },
   "Station2.Preact4": {
-    "address": "400469",
+    "address": "400608",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station2.Preact5": {
+    "address": "400610",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station2.Preact6": {
+    "address": "400612",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station2.Preact7": {
+    "address": "400614",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station2.Preact8": {
+    "address": "400616",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -1013,7 +1635,7 @@
     "eu": "g"
   },
   "Station2.Tolerance1": {
-    "address": "400511",
+    "address": "400698",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -1021,7 +1643,7 @@
     "eu": "g"
   },
   "Station2.Tolerance2": {
-    "address": "400513",
+    "address": "400700",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -1029,7 +1651,7 @@
     "eu": "g"
   },
   "Station2.Tolerance3": {
-    "address": "400515",
+    "address": "400702",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -1037,7 +1659,39 @@
     "eu": "g"
   },
   "Station2.Tolerance4": {
-    "address": "400517",
+    "address": "400704",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station2.Tolerance5": {
+    "address": "400706",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station2.Tolerance6": {
+    "address": "400708",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station2.Tolerance7": {
+    "address": "400710",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station2.Tolerance8": {
+    "address": "400712",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -1045,63 +1699,79 @@
     "eu": "g"
   },
   "Station2.RequestSeq": {
-    "address": "400552",
+    "address": "400779",
     "type": "UINT"
   },
   "Station2.PendingSetpoint1": {
-    "address": "400565",
+    "address": "400800",
     "type": "REAL"
   },
   "Station2.PendingSetpoint2": {
-    "address": "400567",
+    "address": "400802",
     "type": "REAL"
   },
   "Station2.PendingSetpoint3": {
-    "address": "400569",
+    "address": "400804",
     "type": "REAL"
   },
   "Station2.PendingSetpoint4": {
-    "address": "400571",
+    "address": "400806",
+    "type": "REAL"
+  },
+  "Station2.PendingSetpoint5": {
+    "address": "400808",
+    "type": "REAL"
+  },
+  "Station2.PendingSetpoint6": {
+    "address": "400810",
+    "type": "REAL"
+  },
+  "Station2.PendingSetpoint7": {
+    "address": "400812",
+    "type": "REAL"
+  },
+  "Station2.PendingSetpoint8": {
+    "address": "400814",
     "type": "REAL"
   },
   "Station2.ResponseFound": {
-    "address": "400606",
+    "address": "400881",
     "type": "UINT"
   },
   "Station2.ResponseSeq": {
-    "address": "400612",
+    "address": "400887",
     "type": "UINT"
   },
   "Station2.ScanStatus": {
-    "address": "400618",
+    "address": "400893",
     "type": "UINT"
   },
   "Station2.LastSource": {
-    "address": "400624",
+    "address": "400899",
     "type": "UINT"
   },
   "Station2.ActiveUPC": {
-    "address": "400637",
+    "address": "400912",
     "type": "STRING",
     "length": 15
   },
   "Station2.ManualUPC": {
-    "address": "400685",
+    "address": "400960",
     "type": "STRING",
     "length": 15
   },
   "Station2.RequestUPC": {
-    "address": "400733",
+    "address": "401008",
     "type": "STRING",
     "length": 15
   },
   "Station2.ActiveName": {
-    "address": "400788",
+    "address": "401063",
     "type": "STRING",
     "length": 30
   },
   "Station2.PendingName": {
-    "address": "400878",
+    "address": "401153",
     "type": "STRING",
     "length": 30
   },
@@ -1114,339 +1784,594 @@
     "writable": true
   },
   "Station3.AlarmReset": {
-    "address": "000115",
+    "address": "000114",
     "writable": true
   },
   "Station3.CycleReset": {
-    "address": "000121",
+    "address": "000120",
     "writable": true
   },
   "Station3.ZeroCmd": {
-    "address": "000127",
+    "address": "000126",
     "writable": true
   },
   "Station3.TareCmd": {
-    "address": "000133",
+    "address": "000132",
     "writable": true
   },
   "Station3.Motion": {
-    "address": "000139"
+    "address": "000138"
   },
   "Station3.Fault": {
-    "address": "000145"
+    "address": "000144"
   },
   "Station3.IngActive1": {
-    "address": "000415"
+    "address": "000164"
   },
   "Station3.IngActive2": {
-    "address": "000416"
+    "address": "000165"
   },
   "Station3.IngActive3": {
-    "address": "000417"
+    "address": "000166"
   },
   "Station3.IngActive4": {
-    "address": "000418"
+    "address": "000167"
+  },
+  "Station3.IngActive5": {
+    "address": "000168"
+  },
+  "Station3.IngActive6": {
+    "address": "000169"
+  },
+  "Station3.IngActive7": {
+    "address": "000170"
+  },
+  "Station3.IngActive8": {
+    "address": "000171"
   },
   "Station3.IngCall1": {
-    "address": "000439"
+    "address": "000212"
   },
   "Station3.IngCall2": {
-    "address": "000440"
+    "address": "000213"
   },
   "Station3.IngCall3": {
-    "address": "000441"
+    "address": "000214"
   },
   "Station3.IngCall4": {
-    "address": "000442"
+    "address": "000215"
+  },
+  "Station3.IngCall5": {
+    "address": "000216"
+  },
+  "Station3.IngCall6": {
+    "address": "000217"
+  },
+  "Station3.IngCall7": {
+    "address": "000218"
+  },
+  "Station3.IngCall8": {
+    "address": "000219"
   },
   "Station3.AutoCalcEnable1": {
-    "address": "000463",
+    "address": "000260",
     "writable": true
   },
   "Station3.AutoCalcEnable2": {
-    "address": "000464",
+    "address": "000261",
     "writable": true
   },
   "Station3.AutoCalcEnable3": {
-    "address": "000465",
+    "address": "000262",
     "writable": true
   },
   "Station3.AutoCalcEnable4": {
-    "address": "000466",
+    "address": "000263",
+    "writable": true
+  },
+  "Station3.AutoCalcEnable5": {
+    "address": "000264",
+    "writable": true
+  },
+  "Station3.AutoCalcEnable6": {
+    "address": "000265",
+    "writable": true
+  },
+  "Station3.AutoCalcEnable7": {
+    "address": "000266",
+    "writable": true
+  },
+  "Station3.AutoCalcEnable8": {
+    "address": "000267",
     "writable": true
   },
   "Station3.EnableTimeAlarms": {
-    "address": "000481",
+    "address": "000294",
     "writable": true
   },
   "Station3.ManualSubmit": {
-    "address": "000487"
+    "address": "000300"
   },
   "Station3.LoadPending": {
-    "address": "000493"
+    "address": "000306"
   },
   "Station3.OutCmdAuto1": {
-    "address": "000505",
+    "address": "000326",
     "writable": true
   },
   "Station3.OutCmdAuto2": {
-    "address": "000506",
+    "address": "000327",
     "writable": true
   },
   "Station3.OutCmdAuto3": {
-    "address": "000507",
+    "address": "000328",
     "writable": true
   },
   "Station3.OutCmdAuto4": {
-    "address": "000508",
+    "address": "000329",
+    "writable": true
+  },
+  "Station3.OutCmdAuto5": {
+    "address": "000330",
+    "writable": true
+  },
+  "Station3.OutCmdAuto6": {
+    "address": "000331",
+    "writable": true
+  },
+  "Station3.OutCmdAuto7": {
+    "address": "000332",
+    "writable": true
+  },
+  "Station3.OutCmdAuto8": {
+    "address": "000333",
     "writable": true
   },
   "Station3.OutCmdHandOn1": {
-    "address": "000529",
+    "address": "000374",
     "writable": true
   },
   "Station3.OutCmdHandOn2": {
-    "address": "000530",
+    "address": "000375",
     "writable": true
   },
   "Station3.OutCmdHandOn3": {
-    "address": "000531",
+    "address": "000376",
     "writable": true
   },
   "Station3.OutCmdHandOn4": {
-    "address": "000532",
+    "address": "000377",
+    "writable": true
+  },
+  "Station3.OutCmdHandOn5": {
+    "address": "000378",
+    "writable": true
+  },
+  "Station3.OutCmdHandOn6": {
+    "address": "000379",
+    "writable": true
+  },
+  "Station3.OutCmdHandOn7": {
+    "address": "000380",
+    "writable": true
+  },
+  "Station3.OutCmdHandOn8": {
+    "address": "000381",
     "writable": true
   },
   "Station3.OutCmdHandOff1": {
-    "address": "000553",
+    "address": "000422",
     "writable": true
   },
   "Station3.OutCmdHandOff2": {
-    "address": "000554",
+    "address": "000423",
     "writable": true
   },
   "Station3.OutCmdHandOff3": {
-    "address": "000555",
+    "address": "000424",
     "writable": true
   },
   "Station3.OutCmdHandOff4": {
-    "address": "000556",
+    "address": "000425",
+    "writable": true
+  },
+  "Station3.OutCmdHandOff5": {
+    "address": "000426",
+    "writable": true
+  },
+  "Station3.OutCmdHandOff6": {
+    "address": "000427",
+    "writable": true
+  },
+  "Station3.OutCmdHandOff7": {
+    "address": "000428",
+    "writable": true
+  },
+  "Station3.OutCmdHandOff8": {
+    "address": "000429",
     "writable": true
   },
   "Station3.OutFbAuto1": {
-    "address": "000577"
+    "address": "000470"
   },
   "Station3.OutFbAuto2": {
-    "address": "000578"
+    "address": "000471"
   },
   "Station3.OutFbAuto3": {
-    "address": "000579"
+    "address": "000472"
   },
   "Station3.OutFbAuto4": {
-    "address": "000580"
+    "address": "000473"
+  },
+  "Station3.OutFbAuto5": {
+    "address": "000474"
+  },
+  "Station3.OutFbAuto6": {
+    "address": "000475"
+  },
+  "Station3.OutFbAuto7": {
+    "address": "000476"
+  },
+  "Station3.OutFbAuto8": {
+    "address": "000477"
   },
   "Station3.OutFbHandOn1": {
-    "address": "000601"
+    "address": "000518"
   },
   "Station3.OutFbHandOn2": {
-    "address": "000602"
+    "address": "000519"
   },
   "Station3.OutFbHandOn3": {
-    "address": "000603"
+    "address": "000520"
   },
   "Station3.OutFbHandOn4": {
-    "address": "000604"
+    "address": "000521"
+  },
+  "Station3.OutFbHandOn5": {
+    "address": "000522"
+  },
+  "Station3.OutFbHandOn6": {
+    "address": "000523"
+  },
+  "Station3.OutFbHandOn7": {
+    "address": "000524"
+  },
+  "Station3.OutFbHandOn8": {
+    "address": "000525"
   },
   "Station3.OutFbHandOff1": {
-    "address": "000625"
+    "address": "000566"
   },
   "Station3.OutFbHandOff2": {
-    "address": "000626"
+    "address": "000567"
   },
   "Station3.OutFbHandOff3": {
-    "address": "000627"
+    "address": "000568"
   },
   "Station3.OutFbHandOff4": {
-    "address": "000628"
+    "address": "000569"
+  },
+  "Station3.OutFbHandOff5": {
+    "address": "000570"
+  },
+  "Station3.OutFbHandOff6": {
+    "address": "000571"
+  },
+  "Station3.OutFbHandOff7": {
+    "address": "000572"
+  },
+  "Station3.OutFbHandOff8": {
+    "address": "000573"
   },
   "Station3.OutState1": {
-    "address": "000649"
+    "address": "000614"
   },
   "Station3.OutState2": {
-    "address": "000650"
+    "address": "000615"
   },
   "Station3.OutState3": {
-    "address": "000651"
+    "address": "000616"
   },
   "Station3.OutState4": {
-    "address": "000652"
+    "address": "000617"
+  },
+  "Station3.OutState5": {
+    "address": "000618"
+  },
+  "Station3.OutState6": {
+    "address": "000619"
+  },
+  "Station3.OutState7": {
+    "address": "000620"
+  },
+  "Station3.OutState8": {
+    "address": "000621"
+  },
+  "Station3.EnableColors": {
+    "address": "000648"
+  },
+  "Station3.EnableColorsCmd": {
+    "address": "000654",
+    "writable": true
   },
   "Station3.BatchState": {
     "address": "400102",
     "type": "UINT"
   },
   "Station3.AlarmCode": {
-    "address": "400118",
+    "address": "400108",
     "type": "UINT"
   },
   "Station3.WarningCode": {
-    "address": "400125",
+    "address": "400114",
     "type": "UINT"
   },
   "Station3.BatchCount": {
-    "address": "400133",
+    "address": "400122",
     "type": "DINT"
   },
   "Station3.AlarmCount": {
-    "address": "400145",
+    "address": "400134",
     "type": "DINT"
   },
   "Station3.DisplayedWeight": {
-    "address": "400157",
+    "address": "400146",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station3.GrossWeight": {
-    "address": "400171",
+    "address": "400158",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station3.NetWeight": {
-    "address": "400183",
+    "address": "400170",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station3.TareWeight": {
-    "address": "400195",
+    "address": "400182",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station3.ZeroResult": {
-    "address": "400207",
+    "address": "400194",
     "type": "DINT"
   },
   "Station3.IngSetpoint1": {
-    "address": "400231",
+    "address": "400234",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station3.IngSetpoint2": {
-    "address": "400233",
+    "address": "400236",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station3.IngSetpoint3": {
-    "address": "400235",
+    "address": "400238",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station3.IngSetpoint4": {
-    "address": "400237",
+    "address": "400240",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station3.IngSetpoint5": {
+    "address": "400242",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station3.IngSetpoint6": {
+    "address": "400244",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station3.IngSetpoint7": {
+    "address": "400246",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station3.IngSetpoint8": {
+    "address": "400248",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station3.IngActual1": {
-    "address": "400279",
+    "address": "400330",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station3.IngActual2": {
-    "address": "400281",
+    "address": "400332",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station3.IngActual3": {
-    "address": "400283",
+    "address": "400334",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station3.IngActual4": {
-    "address": "400285",
+    "address": "400336",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station3.IngActual5": {
+    "address": "400338",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station3.IngActual6": {
+    "address": "400340",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station3.IngActual7": {
+    "address": "400342",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station3.IngActual8": {
+    "address": "400344",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station3.IngOverrun1": {
-    "address": "400327",
+    "address": "400426",
     "type": "REAL",
     "min": -10000,
     "max": 10000,
     "eu": "g"
   },
   "Station3.IngOverrun2": {
-    "address": "400329",
+    "address": "400428",
     "type": "REAL",
     "min": -10000,
     "max": 10000,
     "eu": "g"
   },
   "Station3.IngOverrun3": {
-    "address": "400331",
+    "address": "400430",
     "type": "REAL",
     "min": -10000,
     "max": 10000,
     "eu": "g"
   },
   "Station3.IngOverrun4": {
-    "address": "400333",
+    "address": "400432",
+    "type": "REAL",
+    "min": -10000,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station3.IngOverrun5": {
+    "address": "400434",
+    "type": "REAL",
+    "min": -10000,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station3.IngOverrun6": {
+    "address": "400436",
+    "type": "REAL",
+    "min": -10000,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station3.IngOverrun7": {
+    "address": "400438",
+    "type": "REAL",
+    "min": -10000,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station3.IngOverrun8": {
+    "address": "400440",
     "type": "REAL",
     "min": -10000,
     "max": 10000,
     "eu": "g"
   },
   "Station3.IngVariance1": {
-    "address": "400375",
+    "address": "400522",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station3.IngVariance2": {
-    "address": "400377",
+    "address": "400524",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station3.IngVariance3": {
-    "address": "400379",
+    "address": "400526",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station3.IngVariance4": {
-    "address": "400381",
+    "address": "400528",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station3.IngVariance5": {
+    "address": "400530",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station3.IngVariance6": {
+    "address": "400532",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station3.IngVariance7": {
+    "address": "400534",
+    "type": "REAL",
+    "min": 0,
+    "max": 10000,
+    "eu": "g"
+  },
+  "Station3.IngVariance8": {
+    "address": "400536",
     "type": "REAL",
     "min": 0,
     "max": 10000,
     "eu": "g"
   },
   "Station3.Preact1": {
-    "address": "400471",
+    "address": "400618",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -1454,7 +2379,7 @@
     "eu": "g"
   },
   "Station3.Preact2": {
-    "address": "400473",
+    "address": "400620",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -1462,7 +2387,7 @@
     "eu": "g"
   },
   "Station3.Preact3": {
-    "address": "400475",
+    "address": "400622",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -1470,7 +2395,39 @@
     "eu": "g"
   },
   "Station3.Preact4": {
-    "address": "400477",
+    "address": "400624",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station3.Preact5": {
+    "address": "400626",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station3.Preact6": {
+    "address": "400628",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station3.Preact7": {
+    "address": "400630",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station3.Preact8": {
+    "address": "400632",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -1478,7 +2435,7 @@
     "eu": "g"
   },
   "Station3.Tolerance1": {
-    "address": "400519",
+    "address": "400714",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -1486,7 +2443,7 @@
     "eu": "g"
   },
   "Station3.Tolerance2": {
-    "address": "400521",
+    "address": "400716",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -1494,7 +2451,7 @@
     "eu": "g"
   },
   "Station3.Tolerance3": {
-    "address": "400523",
+    "address": "400718",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -1502,7 +2459,39 @@
     "eu": "g"
   },
   "Station3.Tolerance4": {
-    "address": "400525",
+    "address": "400720",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station3.Tolerance5": {
+    "address": "400722",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station3.Tolerance6": {
+    "address": "400724",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station3.Tolerance7": {
+    "address": "400726",
+    "type": "REAL",
+    "writable": true,
+    "min": 0,
+    "max": 1000,
+    "eu": "g"
+  },
+  "Station3.Tolerance8": {
+    "address": "400728",
     "type": "REAL",
     "writable": true,
     "min": 0,
@@ -1510,63 +2499,79 @@
     "eu": "g"
   },
   "Station3.RequestSeq": {
-    "address": "400553",
+    "address": "400780",
     "type": "UINT"
   },
   "Station3.PendingSetpoint1": {
-    "address": "400573",
+    "address": "400816",
     "type": "REAL"
   },
   "Station3.PendingSetpoint2": {
-    "address": "400575",
+    "address": "400818",
     "type": "REAL"
   },
   "Station3.PendingSetpoint3": {
-    "address": "400577",
+    "address": "400820",
     "type": "REAL"
   },
   "Station3.PendingSetpoint4": {
-    "address": "400579",
+    "address": "400822",
+    "type": "REAL"
+  },
+  "Station3.PendingSetpoint5": {
+    "address": "400824",
+    "type": "REAL"
+  },
+  "Station3.PendingSetpoint6": {
+    "address": "400826",
+    "type": "REAL"
+  },
+  "Station3.PendingSetpoint7": {
+    "address": "400828",
+    "type": "REAL"
+  },
+  "Station3.PendingSetpoint8": {
+    "address": "400830",
     "type": "REAL"
   },
   "Station3.ResponseFound": {
-    "address": "400607",
+    "address": "400882",
     "type": "UINT"
   },
   "Station3.ResponseSeq": {
-    "address": "400613",
+    "address": "400888",
     "type": "UINT"
   },
   "Station3.ScanStatus": {
-    "address": "400619",
+    "address": "400894",
     "type": "UINT"
   },
   "Station3.LastSource": {
-    "address": "400625",
+    "address": "400900",
     "type": "UINT"
   },
   "Station3.ActiveUPC": {
-    "address": "400645",
+    "address": "400920",
     "type": "STRING",
     "length": 15
   },
   "Station3.ManualUPC": {
-    "address": "400693",
+    "address": "400968",
     "type": "STRING",
     "length": 15
   },
   "Station3.RequestUPC": {
-    "address": "400741",
+    "address": "401016",
     "type": "STRING",
     "length": 15
   },
   "Station3.ActiveName": {
-    "address": "400803",
+    "address": "401078",
     "type": "STRING",
     "length": 30
   },
   "Station3.PendingName": {
-    "address": "400893",
+    "address": "401168",
     "type": "STRING",
     "length": 30
   }

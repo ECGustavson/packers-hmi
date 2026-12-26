@@ -2,7 +2,10 @@
 // The PLC sends numbers only; the wording lives here.
 
 export const STATIONS = [1, 2, 3];
-export const INGREDIENTS = ['Regular', 'Cozy', 'Neutral', 'Iso'];
+// Handoff doc ingredient table. 1-4 are bulk; 5-8 are dyes, which only run on the color station.
+export const INGREDIENTS = ['Regular', 'Cozy', 'Neutral', 'Iso', 'Red', 'Blue', 'Yellow', 'Black'];
+export const BULK = 4;
+export const isDye = (idx: number) => idx >= BULK;   // idx is 0-based
 
 // BatchState
 export const STATE = { idle: 0, waitForCup: 10, finish: 100, alarm: 200 } as const;
@@ -15,15 +18,19 @@ export function stateText(state: unknown): string {
     case 30: return 'Filling Cozy';
     case 40: return 'Filling Neutral';
     case 50: return 'Filling Iso';
+    case 60: return 'Filling Red';
+    case 70: return 'Filling Blue';
+    case 80: return 'Filling Yellow';
+    case 90: return 'Filling Black';
     case 100: return 'Finishing';
     case 200: return 'Alarm';
     default: return typeof state === 'number' ? `State ${state}` : '--';
   }
 }
 
-// Which ingredient (0-3) is filling, or -1
+// Which ingredient (0-7) is filling, or -1. States 20-90 fill ingredients 1-8.
 export function fillingIndex(state: unknown): number {
-  return typeof state === 'number' && state >= 20 && state <= 50 && state % 10 === 0 ? state / 10 - 2 : -1;
+  return typeof state === 'number' && state >= 20 && state <= 90 && state % 10 === 0 ? state / 10 - 2 : -1;
 }
 
 const ALARMS: Record<number, string> = {
@@ -31,12 +38,16 @@ const ALARMS: Record<number, string> = {
   2: 'Scale fault (SCT error or comms lost)',
   3: 'Control power off / E-stop',
   4: 'Solenoid power lost',
-  301: 'No products active (no ingredient over 5 g)',
+  301: 'No bulk ingredient active (Regular, Cozy, Neutral or Iso)',
   311: 'Fill timeout: Regular',
   312: 'Fill timeout: Cozy',
   313: 'Fill timeout: Neutral',
   314: 'Fill timeout: Iso',
-  315: 'No flow',
+  315: 'Fill timeout: Red',
+  316: 'Fill timeout: Blue',
+  317: 'Fill timeout: Yellow',
+  318: 'Fill timeout: Black',
+  319: 'No flow',
   320: 'Step timeout (settle or tare hung)',
   330: 'Cup removed during fill',
   340: 'Overfill',
